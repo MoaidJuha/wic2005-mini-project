@@ -73,12 +73,3 @@ To be completed by the group.
 Rebuild instructions will be documented once the
 network implementation is complete.
 
-## AI Use
-
-- ChatGPT: Project planning, task allocation,
-  documentation and initial repository scaffolding.
-- Additional AI-assisted work will be documented
-  as development progresses.
-
-All design decisions and experimental results must
-be reviewed and verified by the group.
