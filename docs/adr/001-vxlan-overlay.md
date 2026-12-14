@@ -117,7 +117,6 @@ Although recovery times varied across trials, tenant connectivity was restored i
 
 The final measured values should be obtained from:
 
-```text
 evidence/c2/failover-results.csv
 
 ## Trade-offs
