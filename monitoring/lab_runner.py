@@ -140,6 +140,11 @@ def main() -> None:
             info("*** Teras Hub C2+C3 live lab ready\n")
 
             if not args.no_monitoring:
+                enable_api_shim = os.environ.get("TERAS_ENABLE_C4_API_SHIM", "false").lower() in ("1", "true", "yes")
+                shim_path = REPO_ROOT / "security" / "c4_api_shim.py"
+                if enable_api_shim and shim_path.exists():
+                    api_shim = subprocess.Popen([sys.executable, str(shim_path), "--host", "0.0.0.0", "--port", "5000"])
+                    child_procs.append(("c4-api-shim", api_shim))
                 exporter = subprocess.Popen([sys.executable, str(REPO_ROOT / "monitoring" / "exporter.py")])
                 remediator = subprocess.Popen([sys.executable, str(REPO_ROOT / "monitoring" / "remediator.py")])
                 child_procs.extend([("exporter", exporter), ("remediator", remediator)])
