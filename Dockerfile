@@ -19,6 +19,10 @@ RUN apt-get update && apt-get install -y \
     git \
     curl \
     nano \
+    nftables \
+    ethtool \
+    curl \
+    netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace
