@@ -22,24 +22,6 @@
 | `build_tenant_hosts()` | Creates seven Mininet hosts representing tenant devices. |
 | `configure_vxlan()` | Configures all three tenant VXLAN overlays and their associated network components. |
 
-## Project Structure
-
-```text
-teras_topology.py
-├── underlay.py
-│   ├── Routers
-│   ├── Physical Links
-│   └── IP Addressing
-├── ospf.py
-│   ├── Zebra Configuration
-│   ├── OSPF Configuration
-│   └── Dynamic Routing
-└── vxlan.py
-    ├── Tenant Hosts
-    ├── Tenant Bridges
-    └── VXLAN Tunnels
-
-
 ## ipv6.py Function Descriptions
 
 | Function | Purpose |
@@ -70,3 +52,23 @@ teras_topology.py
 | Tenant MTU | `1450` |
 | IPv4 Allocation | `10.61.0.0/16` |
 | IPv6 Allocation | `fd00:1761::/32` |
+
+## Project Structure
+
+```text
+teras_topology.py
+├── underlay.py
+│   ├── Routers
+│   ├── Physical Links
+│   └── IP Addressing
+├── ospf.py
+│   ├── Zebra Configuration
+│   ├── OSPF Configuration
+│   └── Dynamic Routing
+└── vxlan.py
+    ├── Tenant Hosts
+    ├── Tenant Bridges
+    └── VXLAN Tunnels
+    
+
+
