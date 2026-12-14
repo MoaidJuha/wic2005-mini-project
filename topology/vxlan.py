@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 from mininet.log import info
-
+import time
 
 TENANTS = {
     "A": {
@@ -291,3 +291,53 @@ def configure_vxlan(hv1, hv2, hosts):
         )
 
     info("*** VXLAN configuration completed\n")
+
+def wait_for_vxlan(hosts, timeout=30):
+
+    info("*** Checking VXLAN network readiness\n")
+
+    checks = [
+        ("a1", "10.61.10.12"),
+        ("b1", "10.61.10.12"),
+        ("cctv", "10.61.20.12"),
+        ("cctv", "10.61.20.13"),
+        ("door", "10.61.20.13"),
+    ]
+
+    start = time.monotonic()
+    deadline = start + timeout
+
+    while time.monotonic() < deadline:
+
+        all_ready = True
+
+        for source, destination in checks:
+
+            host = hosts[source]
+
+            output, error, code = host.pexec(
+                f"ping -c 1 -W 1 {destination}"
+            )
+
+            if code != 0:
+
+                all_ready = False
+                break
+
+        if all_ready:
+
+            elapsed = time.monotonic() - start
+
+            info(
+                f"*** VXLAN network ready "
+                f"after {elapsed:.2f} seconds\n"
+            )
+
+            return True
+
+        time.sleep(1)
+
+    raise RuntimeError(
+        "VXLAN network failed readiness checks "
+        f"within {timeout} seconds"
+    )
