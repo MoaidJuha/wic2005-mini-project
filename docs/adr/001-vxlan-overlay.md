@@ -95,31 +95,25 @@ When the primary connection was restored, traffic automatically reverted to the 
 
 ---
 
-## Observed Round-Trip Time (RTT)
+## Failover Performance Results
 
-The following measurements were collected during automated connectivity testing after the network had fully converged.
+Repeated failover trials were performed to evaluate OSPF convergence and VXLAN overlay recovery during primary link failures.
 
-| Tenant | Primary Path Average RTT | Backup Path Average RTT |
-|----------|-------------------------|-------------------------|
-| A | 2.218 ms | 4.644 ms |
-| B | 2.233 ms | 4.433 ms |
-| C | 2.259 ms | 5.937 ms |
-| Overall Mean | 2.237 ms | 5.005 ms |
+| Metric | Result |
+|---------|---------|
+| Total Trials | 5 |
+| Successful Trials | 5 |
+| Average Routing Convergence | 0.3121 s |
+| Average Overlay Recovery | 1.0540 s |
+| Minimum Overlay Recovery | 0.3190 s |
+| Maximum Overlay Recovery | 3.9928 s |
 
-The backup path consistently produced higher latency due to traversal through an additional underlay router and link.
+All failover trials completed successfully, resulting in a 100% success rate. The average OSPF routing convergence time was approximately 0.31 seconds, while the average overlay recovery time was 1.05 seconds.
 
-These measurements were collected from a limited number of ICMP probes and should be treated as indicative observations rather than production-grade performance benchmarks.
+Although recovery times varied across trials, tenant connectivity was restored in every case. The maximum observed recovery time of 3.99 seconds indicates the worst-case convergence scenario during testing, while the minimum recovery time of 0.32 seconds demonstrates the best observed failover performance.
 
 ---
 
-## Failover Performance
-
-Repeated failover trials can be used to estimate:
-
-- OSPF routing convergence time
-- VXLAN overlay recovery time
-- Packet loss during failover events
-- Number of unsuccessful probes during recovery
 
 The final measured values should be obtained from:
 
