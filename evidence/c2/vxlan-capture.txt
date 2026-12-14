@@ -1,0 +1,21 @@
+tcpdump: listening on hv1-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+08:10:50.483937 IP (tos 0x0, ttl 64, id 50983, offset 0, flags [none], proto UDP (17), length 134)
+    10.61.255.1.46065 > 10.61.255.2.4789: [bad udp cksum 0x1302 -> 0x49bd!] VXLAN, flags [I] (0x08), vni 200
+IP (tos 0x0, ttl 64, id 45214, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.61.10.11 > 10.61.10.12: ICMP echo request, id 1151, seq 1, length 64
+08:10:50.485115 IP (tos 0x0, ttl 64, id 39739, offset 0, flags [none], proto UDP (17), length 134)
+    10.61.255.2.46065 > 10.61.255.1.4789: [bad udp cksum 0x1302 -> 0x49bd!] VXLAN, flags [I] (0x08), vni 200
+IP (tos 0x0, ttl 64, id 30858, offset 0, flags [none], proto ICMP (1), length 84)
+    10.61.10.12 > 10.61.10.11: ICMP echo reply, id 1151, seq 1, length 64
+08:10:51.485210 IP (tos 0x0, ttl 64, id 51213, offset 0, flags [none], proto UDP (17), length 134)
+    10.61.255.1.46065 > 10.61.255.2.4789: [bad udp cksum 0x1302 -> 0x49bd!] VXLAN, flags [I] (0x08), vni 200
+IP (tos 0x0, ttl 64, id 45411, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.61.10.11 > 10.61.10.12: ICMP echo request, id 1151, seq 2, length 64
+08:10:51.486280 IP (tos 0x0, ttl 64, id 39868, offset 0, flags [none], proto UDP (17), length 134)
+    10.61.255.2.46065 > 10.61.255.1.4789: [bad udp cksum 0x1302 -> 0x49bd!] VXLAN, flags [I] (0x08), vni 200
+IP (tos 0x0, ttl 64, id 31039, offset 0, flags [none], proto ICMP (1), length 84)
+    10.61.10.12 > 10.61.10.11: ICMP echo reply, id 1151, seq 2, length 64
+
+4 packets captured
+4 packets received by filter
+0 packets dropped by kernel

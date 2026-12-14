@@ -1,0 +1,256 @@
+Script started on 2026-12-14 08:18:34+00:00 [COMMAND="python3 -m topology.teras_topology" TERM="xterm" TTY="/dev/pts/1" COLUMNS="153" LINES="11"]
+*** Error setting resource limits. Mininet's performance may be affected.
+*** Creating underlay routers
+*** Creating primary path: hv1 <-> hv2
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating backup path: hv1 <-> hv3
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating backup path: hv2 <-> hv3
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating tenant hosts
+*** Configuring hosts
+hv1 hv2 hv3 a1 a2 b1 b2 cctv door sensor 
+*** Starting controller
+
+*** Starting 0 switches
+
+*** Configuring underlay IPv4 addresses
+*** Configuring loopback addresses
+*** Underlay configuration completed
+*** Starting OSPF routing
+*** Starting FRRouting on hv1
+*** FRRouting started on hv1
+*** Starting FRRouting on hv2
+*** FRRouting started on hv2
+*** Starting FRRouting on hv3
+*** FRRouting started on hv3
+*** Waiting for OSPF convergence
+*** OSPF startup completed
+*** Configuring tenant overlays
+*** Creating br-a1 on hv1
+*** Creating br-a2 on hv2
+*** Creating VXLAN 100 on hv1
+*** Creating VXLAN 100 on hv2
+*** Creating br-b1 on hv1
+*** Creating br-b2 on hv2
+*** Creating VXLAN 200 on hv1
+*** Creating VXLAN 200 on hv2
+*** Creating br-c1 on hv1
+*** Creating br-c2 on hv2
+*** Creating VXLAN 300 on hv1
+*** Creating VXLAN 300 on hv2
+*** Attaching hv1-a to br-a1 on hv1
+*** Attaching hv2-a to br-a2 on hv2
+*** Attaching hv1-b to br-b1 on hv1
+*** Attaching hv2-b to br-b2 on hv2
+*** Attaching hv1-c to br-c1 on hv1
+*** Attaching hv2-c to br-c2 on hv2
+*** Attaching hv2-sensor to br-c2 on hv2
+*** VXLAN configuration completed
+
+======================================
+         TERAS HUB NETWORK            
+======================================
+Underlay : Triangular topology
+Routing  : OSPF Area 0
+Primary  : hv1 -> hv2
+Backup   : hv1 -> hv3 -> hv2
+--------------------------------------
+Tenant A : VNI 100
+Tenant B : VNI 200
+Tenant C : VNI 300
+======================================
+
+*** Starting CLI:
+mininet> source tests/vxlan-test.txt
+===== TEST 1: NETWORK NODES =====
+available nodes are: 
+a1 a2 b1 b2 cctv door hv1 hv2 hv3 sensor
+hv1 hv1-eth0:hv2-eth0 hv1-eth1:hv3-eth0 hv1-a:a1-eth0 hv1-b:b1-eth0 hv1-c:cctv-eth0
+hv2 hv2-eth0:hv1-eth0 hv2-eth1:hv3-eth1 hv2-a:a2-eth0 hv2-b:b2-eth0 hv2-c:door-eth0 hv2-sensor:sensor-eth0
+hv3 hv3-eth0:hv1-eth1 hv3-eth1:hv2-eth1
+a1 a1-eth0:hv1-a
+a2 a2-eth0:hv2-a
+b1 b1-eth0:hv1-b
+b2 b2-eth0:hv2-b
+cctv cctv-eth0:hv1-c
+door door-eth0:hv2-c
+sensor sensor-eth0:hv2-sensor
+===== TEST 2: TENANT BRIDGES =====
+4: hv1-a@hv1-eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-a1 state forwarding priority 32 cost 2 
+5: hv1-b@hv1-eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-b1 state forwarding priority 32 cost 2 
+6: hv1-c@hv1-eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-c1 state forwarding priority 32 cost 2 
+8: vxlan100: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-a1 state forwarding priority 32 cost 100 
+10: vxlan200: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-b1 state forwarding priority 32 cost 100 
+12: vxlan300: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-c1 state forwarding priority 32 cost 100 
+4: hv2-a@hv2-eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-a2 state forwarding priority 32 cost 2 
+5: hv2-b@hv2-eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-b2 state forwarding priority 32 cost 2 
+6: hv2-c@hv2-eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-c2 state forwarding priority 32 cost 2 
+7: hv2-sensor@hv2-eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-c2 state forwarding priority 32 cost 2 
+9: vxlan100: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-a2 state forwarding priority 32 cost 100 
+11: vxlan200: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-b2 state forwarding priority 32 cost 100 
+13: vxlan300: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 master br-c2 state forwarding priority 32 cost 100 
+===== TEST 3: VXLAN CONFIGURATION =====
+8: vxlan100: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue master br-a1 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 52:9a:2a:33:55:ae brd ff:ff:ff:ff:ff:ff promiscuity 1  allmulti 1 minmtu 68 maxmtu 65535 
+info: Using default fan map value (33)
+    vxlan id 100 remote 10.61.255.2 fan-map local 10.61.255.1 srcport 0 0 dstport 4789 ttl auto ageing 300 udpcsum noudp6zerocsumtx noudp6zerocsumrx 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.52:9a:2a:33:55:ae designated_root 8000.52:9a:2a:33:55:ae hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    6.36 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+10: vxlan200: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue master br-b1 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether f6:ca:87:38:94:71 brd ff:ff:ff:ff:ff:ff promiscuity 1  allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 200 remote 10.61.255.2 fan-map local 10.61.255.1 srcport 0 0 dstport 4789 ttl auto ageing 300 udpcsum noudp6zerocsumtx noudp6zerocsumrx 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.86:26:b4:90:61:38 designated_root 8000.86:26:b4:90:61:38 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    6.44 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+12: vxlan300: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue master br-c1 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 5e:06:ec:7c:26:11 brd ff:ff:ff:ff:ff:ff promiscuity 1  allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 300 remote 10.61.255.2 fan-map local 10.61.255.1 srcport 0 0 dstport 4789 ttl auto ageing 300 udpcsum noudp6zerocsumtx noudp6zerocsumrx 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.5e:6:ec:7c:26:11 designated_root 8000.5e:6:ec:7c:26:11 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    6.51 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+9: vxlan100: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue master br-a2 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 76:f8:d9:d7:38:73 brd ff:ff:ff:ff:ff:ff promiscuity 1  allmulti 1 minmtu 68 maxmtu 65535 
+info: Using default fan map value (33)
+    vxlan id 100 remote 10.61.255.1 fan-map local 10.61.255.2 srcport 0 0 dstport 4789 ttl auto ageing 300 udpcsum noudp6zerocsumtx noudp6zerocsumrx 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.76:f8:d9:d7:38:73 designated_root 8000.76:f8:d9:d7:38:73 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    6.38 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+11: vxlan200: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue master br-b2 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether de:b3:94:f0:d3:9a brd ff:ff:ff:ff:ff:ff promiscuity 1  allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 200 remote 10.61.255.1 fan-map local 10.61.255.2 srcport 0 0 dstport 4789 ttl auto ageing 300 udpcsum noudp6zerocsumtx noudp6zerocsumrx 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.de:b3:94:f0:d3:9a designated_root 8000.de:b3:94:f0:d3:9a hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    6.46 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+13: vxlan300: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue master br-c2 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether f2:7d:6e:8f:a3:38 brd ff:ff:ff:ff:ff:ff promiscuity 1  allmulti 1 minmtu 68 maxmtu 65535 
+    vxlan id 300 remote 10.61.255.1 fan-map local 10.61.255.2 srcport 0 0 dstport 4789 ttl auto ageing 300 udpcsum noudp6zerocsumtx noudp6zerocsumrx 
+    bridge_slave state forwarding priority 32 cost 100 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.c2:3d:f:b9:63:8b designated_root 8000.c2:3d:f:b9:63:8b hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    6.53 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+===== TEST 4: TENANT A CONNECTIVITY =====
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+From 10.61.10.11 icmp_seq=1 Destination Host Unreachable
+
+--- 10.61.10.12 ping statistics ---
+4 packets transmitted, 0 received, +1 errors, 100% packet loss, time 3066ms
+pipe 4
+10.61.10.12 dev a1-eth0 INCOMPLETE 
+===== TEST 5: TENANT B CONNECTIVITY =====
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=2036 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=1029 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=4.62 ms
+64 bytes from 10.61.10.12: icmp_seq=4 ttl=64 time=2.27 ms
+
+--- 10.61.10.12 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3034ms
+rtt min/avg/max/mdev = 2.265/767.960/2036.364/843.467 ms, pipe 3
+10.61.10.12 dev b1-eth0 lladdr 02:00:00:02:00:12 REACHABLE 
+===== TEST 6: BUILDING CONNECTIVITY =====
+PING 10.61.20.12 (10.61.20.12) 56(84) bytes of data.
+64 bytes from 10.61.20.12: icmp_seq=1 ttl=64 time=4.54 ms
+64 bytes from 10.61.20.12: icmp_seq=2 ttl=64 time=2.26 ms
+64 bytes from 10.61.20.12: icmp_seq=3 ttl=64 time=2.20 ms
+64 bytes from 10.61.20.12: icmp_seq=4 ttl=64 time=2.21 ms
+
+--- 10.61.20.12 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 2.202/2.800/4.535/1.001 ms
+PING 10.61.20.13 (10.61.20.13) 56(84) bytes of data.
+64 bytes from 10.61.20.13: icmp_seq=1 ttl=64 time=4.54 ms
+64 bytes from 10.61.20.13: icmp_seq=2 ttl=64 time=2.18 ms
+64 bytes from 10.61.20.13: icmp_seq=3 ttl=64 time=2.24 ms
+64 bytes from 10.61.20.13: icmp_seq=4 ttl=64 time=2.20 ms
+
+--- 10.61.20.13 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 2.176/2.787/4.537/1.010 ms
+PING 10.61.20.13 (10.61.20.13) 56(84) bytes of data.
+64 bytes from 10.61.20.13: icmp_seq=1 ttl=64 time=0.129 ms
+64 bytes from 10.61.20.13: icmp_seq=2 ttl=64 time=0.062 ms
+64 bytes from 10.61.20.13: icmp_seq=3 ttl=64 time=0.088 ms
+64 bytes from 10.61.20.13: icmp_seq=4 ttl=64 time=0.077 ms
+
+--- 10.61.20.13 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3049ms
+rtt min/avg/max/mdev = 0.062/0.089/0.129/0.024 ms
+===== TEST 7: BUILDING ISOLATION =====
+ping: connect: Network is unreachable
+ping: connect: Network is unreachable
+ping: connect: Network is unreachable
+ping: connect: Network is unreachable
+===== TEST 8: PRIMARY PATH =====
+10.61.255.2 via 10.61.1.2 dev hv1-eth0 src 10.61.1.1 uid 0 
+    cache 
+===== TEST 9: PRIMARY LINK FAILURE =====
+===== TEST 10: BACKUP PATH =====
+10.61.255.2 via 10.61.1.6 dev hv1-eth1 src 10.61.1.5 uid 0 
+    cache 
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=8.54 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=4.23 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=4.32 ms
+64 bytes from 10.61.10.12: icmp_seq=4 ttl=64 time=4.30 ms
+
+--- 10.61.10.12 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 4.225/5.347/8.544/1.846 ms
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=4.33 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=4.30 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=4.25 ms
+64 bytes from 10.61.10.12: icmp_seq=4 ttl=64 time=4.26 ms
+
+--- 10.61.10.12 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 4.250/4.283/4.326/0.031 ms
+PING 10.61.20.12 (10.61.20.12) 56(84) bytes of data.
+64 bytes from 10.61.20.12: icmp_seq=1 ttl=64 time=4.25 ms
+64 bytes from 10.61.20.12: icmp_seq=2 ttl=64 time=4.28 ms
+64 bytes from 10.61.20.12: icmp_seq=3 ttl=64 time=4.23 ms
+64 bytes from 10.61.20.12: icmp_seq=4 ttl=64 time=4.70 ms
+
+--- 10.61.20.12 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 4.227/4.363/4.703/0.196 ms
+===== TEST 11: PRIMARY PATH RECOVERY =====
+10.61.255.2 via 10.61.1.2 dev hv1-eth0 src 10.61.1.1 uid 0 
+    cache 
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=2.26 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=2.17 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=2.23 ms
+64 bytes from 10.61.10.12: icmp_seq=4 ttl=64 time=2.17 ms
+
+--- 10.61.10.12 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 2.166/2.207/2.260/0.040 ms
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=2.14 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=2.21 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=2.16 ms
+64 bytes from 10.61.10.12: icmp_seq=4 ttl=64 time=2.19 ms
+
+--- 10.61.10.12 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 2.142/2.174/2.208/0.024 ms
+PING 10.61.20.12 (10.61.20.12) 56(84) bytes of data.
+64 bytes from 10.61.20.12: icmp_seq=1 ttl=64 time=2.18 ms
+64 bytes from 10.61.20.12: icmp_seq=2 ttl=64 time=2.19 ms
+64 bytes from 10.61.20.12: icmp_seq=3 ttl=64 time=2.16 ms
+64 bytes from 10.61.20.12: icmp_seq=4 ttl=64 time=2.14 ms
+
+--- 10.61.20.12 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 2.142/2.170/2.193/0.019 ms
+===== TEST 12: ISOLATION AFTER FAILOVER =====
+ping: connect: Network is unreachable
+ping: connect: Network is unreachable
+===== END OF VXLAN TEST =====
+mininet> ext[Kit
+*** Stopping FRRouting processes
+*** FRRouting stopped
+*** Stopping 0 controllers
+
+*** Stopping 10 links
+..........
+*** Stopping 0 switches
+
+*** Stopping 10 hosts
+hv1 hv2 hv3 a1 a2 b1 b2 cctv door sensor 
+*** Done
+
+Script done on 2026-12-14 08:30:29+00:00 [COMMAND_EXIT_CODE="0"]

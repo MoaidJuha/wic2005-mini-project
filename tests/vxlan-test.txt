@@ -1,0 +1,58 @@
+sh echo "===== TEST 1: NETWORK NODES ====="
+nodes
+net
+
+sh echo "===== TEST 2: TENANT BRIDGES ====="
+hv1 bridge link
+hv2 bridge link
+
+sh echo "===== TEST 3: VXLAN CONFIGURATION ====="
+hv1 ip -d link show type vxlan
+hv2 ip -d link show type vxlan
+
+sh echo "===== TEST 4: TENANT A CONNECTIVITY ====="
+a1 ping -c 4 -W 1 10.61.10.12
+a1 ip neigh show
+
+sh echo "===== TEST 5: TENANT B CONNECTIVITY ====="
+b1 ping -c 4 -W 1 10.61.10.12
+b1 ip neigh show
+
+sh echo "===== TEST 6: BUILDING CONNECTIVITY ====="
+cctv ping -c 4 -W 1 10.61.20.12
+cctv ping -c 4 -W 1 10.61.20.13
+door ping -c 4 -W 1 10.61.20.13
+
+sh echo "===== TEST 7: BUILDING ISOLATION ====="
+a1 ping -c 3 -W 1 10.61.20.11
+a2 ping -c 3 -W 1 10.61.20.12
+b1 ping -c 3 -W 1 10.61.20.11
+b2 ping -c 3 -W 1 10.61.20.13
+
+sh echo "===== TEST 8: PRIMARY PATH ====="
+hv1 ip route get 10.61.255.2
+
+sh echo "===== TEST 9: PRIMARY LINK FAILURE ====="
+link hv1 hv2 down
+sh sleep 5
+
+sh echo "===== TEST 10: BACKUP PATH ====="
+hv1 ip route get 10.61.255.2
+a1 ping -c 4 -W 1 10.61.10.12
+b1 ping -c 4 -W 1 10.61.10.12
+cctv ping -c 4 -W 1 10.61.20.12
+
+sh echo "===== TEST 11: PRIMARY PATH RECOVERY ====="
+link hv1 hv2 up
+sh sleep 15
+hv1 ip route get 10.61.255.2
+
+a1 ping -c 4 -W 1 10.61.10.12
+b1 ping -c 4 -W 1 10.61.10.12
+cctv ping -c 4 -W 1 10.61.20.12
+
+sh echo "===== TEST 12: ISOLATION AFTER FAILOVER ====="
+a1 ping -c 3 -W 1 10.61.20.11
+b1 ping -c 3 -W 1 10.61.20.11
+
+sh echo "===== END OF VXLAN TEST ====="
