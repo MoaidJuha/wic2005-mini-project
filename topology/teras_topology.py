@@ -23,8 +23,14 @@ from topology.vxlan import (
     wait_for_vxlan
 )
 
+from topology.ipv6 import (
+    configure_ipv6,
+    wait_for_ipv6
+)
+
 from tests.test_c2 import C2Tests
 from tests.test_failover import measure_failover
+from tests.test_ipv6 import IPv6Tests
 
 
 def main():
@@ -50,6 +56,12 @@ def main():
         action="store_true",
         help="Measure failover performance"
     )
+
+    mode.add_argument(
+    "--ipv6-test",
+    action="store_true",
+    help="Run automated IPv6 tests"
+)
 
     parser.add_argument(
         "--trials",
@@ -114,7 +126,15 @@ def main():
         wait_for_vxlan(
         hosts,
         timeout=30
-)
+        )
+
+        # Configure IPv6 tenant addresses
+        configure_ipv6(hosts)
+
+        wait_for_ipv6(
+            hosts,
+            timeout=30
+        )
 
         # Display network information
         info("\n")
@@ -150,6 +170,13 @@ def main():
                 trials=args.trials
             ):
                 raise SystemExit(1)
+
+        elif args.ipv6_test:
+
+            tester = IPv6Tests(net)
+
+            if not tester.run():
+             raise SystemExit(1)
 
         else:
 
