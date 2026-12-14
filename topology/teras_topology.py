@@ -19,7 +19,8 @@ from topology.ospf import (
 
 from topology.vxlan import (
     build_tenant_hosts,
-    configure_vxlan
+    configure_vxlan,
+    wait_for_vxlan
 )
 
 from tests.test_c2 import C2Tests
@@ -108,6 +109,12 @@ def main():
             hv2,
             hosts
         )
+
+        # Verify the overlay before starting tests
+        wait_for_vxlan(
+        hosts,
+        timeout=30
+)
 
         # Display network information
         info("\n")
