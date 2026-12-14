@@ -38,3 +38,33 @@ teras_topology.py
     ├── Tenant Hosts
     ├── Tenant Bridges
     └── VXLAN Tunnels
+
+    ## ipv6.py Function Descriptions
+
+| Function | Purpose |
+|----------|---------|
+| `IPV6_ADDRESSES` | Stores the predefined IPv6 addressing scheme used throughout the network. |
+| `configure_ipv6()` | Enables IPv6 on network devices and assigns the appropriate IPv6 addresses. |
+| `wait_for_ipv6()` | Verifies IPv6 connectivity and ensures the network is ready before testing. |
+| `run_command()` | Executes system commands and checks for execution errors. |
+
+## Network Parameters
+
+| Parameter | Value |
+|-----------|-------|
+| Primary VTEP | `hv1` |
+| Secondary VTEP | `hv2` |
+| Backup Transit Router | `hv3` |
+| VTEP 1 Address | `10.61.255.1` |
+| VTEP 2 Address | `10.61.255.2` |
+| Primary Interface | `hv1-eth0`, `hv2-eth0` |
+| Backup Interfaces | `hv1-eth1`, `hv2-eth1` |
+| Routing Protocol | `OSPF Area 0` |
+| VXLAN UDP Port | `4789` |
+| Tenant A Bridges | `br-a1`, `br-a2` |
+| Tenant B Bridges | `br-b1`, `br-b2` |
+| Tenant C Bridges | `br-c1`, `br-c2` |
+| VXLAN Interfaces | `vxlan100`, `vxlan200`, `vxlan300` |
+| Tenant MTU | `1450` |
+| IPv4 Allocation | `10.61.0.0/16` |
+| IPv6 Allocation | `fd00:1761::/32` |
