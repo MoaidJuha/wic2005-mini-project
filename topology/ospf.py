@@ -157,6 +157,62 @@ def start_frr(node):
 
     info(f"*** FRRouting started on {name}\n")
 
+def wait_for_ospf(hv1, hv2, hv3, timeout=60):
+
+    info("*** Checking OSPF network readiness\n")
+
+    checks = [
+        (hv1, "10.61.255.1", "10.61.255.2"),
+        (hv1, "10.61.255.1", "10.61.255.3"),
+        (hv2, "10.61.255.2", "10.61.255.1"),
+        (hv2, "10.61.255.2", "10.61.255.3"),
+        (hv3, "10.61.255.3", "10.61.255.1"),
+        (hv3, "10.61.255.3", "10.61.255.2"),
+    ]
+
+    start = time.monotonic()
+    deadline = start + timeout
+
+    while time.monotonic() < deadline:
+
+        all_ready = True
+
+        for router, source, destination in checks:
+
+            output, error, code = router.pexec(
+                f"ping -I {source} "
+                f"-c 1 -W 1 {destination}"
+            )
+
+            if code != 0:
+                all_ready = False
+                break
+
+        primary_route = hv1.cmd(
+            "ip route get 10.61.255.2"
+        )
+
+        primary_ready = (
+            "via 10.61.1.2 " in primary_route
+        )
+
+        if all_ready and primary_ready:
+
+            elapsed = time.monotonic() - start
+
+            info(
+                f"*** OSPF network ready "
+                f"after {elapsed:.2f} seconds\n"
+            )
+
+            return True
+
+        time.sleep(1)
+
+    raise RuntimeError(
+        "OSPF network failed to converge "
+        f"within {timeout} seconds"
+    )
 
 def configure_ospf(hv1, hv2, hv3):
 

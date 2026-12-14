@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+import argparse
+
 from mininet.net import Mininet
 from mininet.link import TCLink
 from mininet.cli import CLI
@@ -20,8 +22,49 @@ from topology.vxlan import (
     configure_vxlan
 )
 
+from tests.test_c2 import C2Tests
+from tests.test_failover import measure_failover
+
 
 def main():
+
+    # ==========================================
+    # Command-line arguments
+    # ==========================================
+
+    parser = argparse.ArgumentParser(
+        description="Teras Hub Network"
+    )
+
+    mode = parser.add_mutually_exclusive_group()
+
+    mode.add_argument(
+        "--test",
+        action="store_true",
+        help="Run automated C2 tests"
+    )
+
+    mode.add_argument(
+        "--failover-test",
+        action="store_true",
+        help="Measure failover performance"
+    )
+
+    parser.add_argument(
+        "--trials",
+        type=int,
+        default=3,
+        help="Number of failover trials"
+    )
+
+    args = parser.parse_args()
+
+    if args.trials < 1:
+        parser.error("--trials must be at least 1")
+
+    # ==========================================
+    # Initialize Mininet
+    # ==========================================
 
     net = Mininet(
         controller=None,
@@ -66,6 +109,7 @@ def main():
             hosts
         )
 
+        # Display network information
         info("\n")
         info("======================================\n")
         info("         TERAS HUB NETWORK            \n")
@@ -81,12 +125,35 @@ def main():
         info("======================================\n")
         info("\n")
 
-        CLI(net)
+        # ======================================
+        # Execution mode
+        # ======================================
+
+        if args.test:
+
+            tester = C2Tests(net)
+
+            if not tester.run():
+                raise SystemExit(1)
+
+        elif args.failover_test:
+
+            if not measure_failover(
+                net,
+                trials=args.trials
+            ):
+                raise SystemExit(1)
+
+        else:
+
+            CLI(net)
 
     finally:
 
+        # Stop routing processes
         stop_ospf()
 
+        # Clean up Mininet
         net.stop()
 
 
