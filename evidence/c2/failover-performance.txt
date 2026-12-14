@@ -1,0 +1,132 @@
+*** Error setting resource limits. Mininet's performance may be affected.
+*** Creating underlay routers
+*** Creating primary path: hv1 <-> hv2
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating backup path: hv1 <-> hv3
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating backup path: hv2 <-> hv3
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating tenant hosts
+*** Configuring hosts
+hv1 hv2 hv3 a1 a2 b1 b2 cctv door sensor 
+*** Starting controller
+
+*** Starting 0 switches
+
+*** Configuring underlay IPv4 addresses
+*** Configuring loopback addresses
+*** Underlay configuration completed
+*** Starting OSPF routing
+*** Starting FRRouting on hv1
+*** FRRouting started on hv1
+*** Starting FRRouting on hv2
+*** FRRouting started on hv2
+*** Starting FRRouting on hv3
+*** FRRouting started on hv3
+*** Waiting for OSPF convergence
+*** OSPF startup completed
+*** Configuring tenant overlays
+*** Creating br-a1 on hv1
+*** Creating br-a2 on hv2
+*** Creating VXLAN 100 on hv1
+*** Creating VXLAN 100 on hv2
+*** Creating br-b1 on hv1
+*** Creating br-b2 on hv2
+*** Creating VXLAN 200 on hv1
+*** Creating VXLAN 200 on hv2
+*** Creating br-c1 on hv1
+*** Creating br-c2 on hv2
+*** Creating VXLAN 300 on hv1
+*** Creating VXLAN 300 on hv2
+*** Attaching hv1-a to br-a1 on hv1
+*** Attaching hv2-a to br-a2 on hv2
+*** Attaching hv1-b to br-b1 on hv1
+*** Attaching hv2-b to br-b2 on hv2
+*** Attaching hv1-c to br-c1 on hv1
+*** Attaching hv2-c to br-c2 on hv2
+*** Attaching hv2-sensor to br-c2 on hv2
+*** VXLAN configuration completed
+*** Checking VXLAN network readiness
+*** VXLAN network ready after 14.11 seconds
+
+======================================
+         TERAS HUB NETWORK            
+======================================
+Underlay : Triangular topology
+Routing  : OSPF Area 0
+Primary  : hv1 -> hv2
+Backup   : hv1 -> hv3 -> hv2
+--------------------------------------
+Tenant A : VNI 100
+Tenant B : VNI 200
+Tenant C : VNI 300
+======================================
+
+
+================================
+C2 FAILOVER PERFORMANCE TEST
+================================
+
+===== TRIAL 1 =====
+Primary route:
+10.61.255.2 via 10.61.1.2 dev hv1-eth0 src 10.61.1.1 uid 0 
+    cache 
+
+Disabling primary link...
+{'trial': 1, 'routing_convergence_seconds': 0.3113, 'overlay_recovery_seconds': 3.9928, 'failed_probes': 13, 'status': 'PASS'}
+
+===== TRIAL 2 =====
+Primary route:
+10.61.255.2 via 10.61.1.2 dev hv1-eth0 src 10.61.1.1 uid 0 
+    cache 
+
+Disabling primary link...
+{'trial': 2, 'routing_convergence_seconds': 0.3123, 'overlay_recovery_seconds': 0.319, 'failed_probes': 1, 'status': 'PASS'}
+
+===== TRIAL 3 =====
+Primary route:
+10.61.255.2 via 10.61.1.2 dev hv1-eth0 src 10.61.1.1 uid 0 
+    cache 
+
+Disabling primary link...
+{'trial': 3, 'routing_convergence_seconds': 0.3124, 'overlay_recovery_seconds': 0.3197, 'failed_probes': 1, 'status': 'PASS'}
+
+===== TRIAL 4 =====
+Primary route:
+10.61.255.2 via 10.61.1.2 dev hv1-eth0 src 10.61.1.1 uid 0 
+    cache 
+
+Disabling primary link...
+{'trial': 4, 'routing_convergence_seconds': 0.3124, 'overlay_recovery_seconds': 0.3194, 'failed_probes': 1, 'status': 'PASS'}
+
+===== TRIAL 5 =====
+Primary route:
+10.61.255.2 via 10.61.1.2 dev hv1-eth0 src 10.61.1.1 uid 0 
+    cache 
+
+Disabling primary link...
+{'trial': 5, 'routing_convergence_seconds': 0.3119, 'overlay_recovery_seconds': 0.3192, 'failed_probes': 1, 'status': 'PASS'}
+
+===== PERFORMANCE SUMMARY =====
+Total trials: 5
+Successful trials: 5
+Average routing convergence: 0.3121 seconds
+Average overlay recovery: 1.0540 seconds
+Minimum overlay recovery: 0.3190 seconds
+Maximum overlay recovery: 3.9928 seconds
+
+Results saved to evidence/c2/failover-results.csv
+*** Stopping FRRouting processes
+*** FRRouting stopped
+*** Stopping 0 controllers
+
+*** Stopping 10 links
+..........
+*** Stopping 0 switches
+
+*** Stopping 10 hosts
+hv1 hv2 hv3 a1 a2 b1 b2 cctv door sensor 
+*** Done
