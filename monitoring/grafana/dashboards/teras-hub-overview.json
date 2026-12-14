@@ -1,0 +1,175 @@
+{
+  "uid": "teras-hub-overview",
+  "title": "Teras Hub Network & Closed-Loop Operations",
+  "tags": ["teras-hub", "c5", "c6"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Sensor ACL Compliance",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "teras-prometheus" },
+      "targets": [
+        { "expr": "teras_acl_compliant", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DRIFT", "color": "red" }, "1": { "text": "COMPLIANT", "color": "green" } } }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "green", "value": 1 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "CCTV Isolation Blocked",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "teras-prometheus" },
+      "targets": [
+        { "expr": "teras_security_probe_blocked{source=\"cctv\",target=\"sensor\"}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "EXPOSED", "color": "red" }, "1": { "text": "BLOCKED", "color": "green" } } }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Remediation Circuit Breaker",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "teras-prometheus" },
+      "targets": [
+        { "expr": "teras_remediation_circuit_breaker_open", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "CLOSED", "color": "green" }, "1": { "text": "OPEN (HALTED)", "color": "red" } } }
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "OSPF Full Neighbors (Total)",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "teras-prometheus" },
+      "targets": [
+        { "expr": "sum(teras_ospf_neighbors_full)", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "green", "value": 6 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Building Service Latency: door -> sensor (ms)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "teras-prometheus" },
+      "targets": [
+        {
+          "expr": "teras_service_probe_latency_seconds * 1000",
+          "legendFormat": "{{family}} port {{port}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "ms" }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "C3 nftables Packet Counters (to_sensor)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "teras-prometheus" },
+      "targets": [
+        {
+          "expr": "teras_acl_packets{chain=\"to_sensor\"}",
+          "legendFormat": "{{action}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Closed-Loop Remediation Outcomes",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+      "datasource": { "type": "prometheus", "uid": "teras-prometheus" },
+      "targets": [
+        {
+          "expr": "teras_remediation_attempts_total",
+          "legendFormat": "{{result}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Underlay & VXLAN Throughput (B/s)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+      "datasource": { "type": "prometheus", "uid": "teras-prometheus" },
+      "targets": [
+        {
+          "expr": "rate(teras_interface_rx_bytes[30s])",
+          "legendFormat": "{{node}} {{interface}} rx",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "Bps" }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Control-Plane API Security Events (C6)",
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 20 },
+      "datasource": { "type": "prometheus", "uid": "teras-prometheus" },
+      "targets": [
+        {
+          "expr": "teras_api_auth_failures_total",
+          "legendFormat": "auth_failures ({{reason}})",
+          "refId": "A"
+        },
+        {
+          "expr": "teras_api_rate_limited_total",
+          "legendFormat": "rate_limited",
+          "refId": "B"
+        }
+      ]
+    }
+  ]
+}
