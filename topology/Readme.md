@@ -39,7 +39,8 @@ teras_topology.py
     ├── Tenant Bridges
     └── VXLAN Tunnels
 
-    ## ipv6.py Function Descriptions
+
+## ipv6.py Function Descriptions
 
 | Function | Purpose |
 |----------|---------|
@@ -47,6 +48,7 @@ teras_topology.py
 | `configure_ipv6()` | Enables IPv6 on network devices and assigns the appropriate IPv6 addresses. |
 | `wait_for_ipv6()` | Verifies IPv6 connectivity and ensures the network is ready before testing. |
 | `run_command()` | Executes system commands and checks for execution errors. |
+
 
 ## Network Parameters
 
