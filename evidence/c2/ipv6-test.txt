@@ -1,0 +1,175 @@
+*** Error setting resource limits. Mininet's performance may be affected.
+*** Creating underlay routers
+*** Creating primary path: hv1 <-> hv2
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating backup path: hv1 <-> hv3
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating backup path: hv2 <-> hv3
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating tenant hosts
+*** Configuring hosts
+hv1 hv2 hv3 a1 a2 b1 b2 cctv door sensor 
+*** Starting controller
+
+*** Starting 0 switches
+
+*** Configuring underlay IPv4 addresses
+*** Configuring loopback addresses
+*** Underlay configuration completed
+*** Starting OSPF routing
+*** Starting FRRouting on hv1
+*** FRRouting started on hv1
+*** Starting FRRouting on hv2
+*** FRRouting started on hv2
+*** Starting FRRouting on hv3
+*** FRRouting started on hv3
+*** Waiting for OSPF convergence
+*** OSPF startup completed
+*** Configuring tenant overlays
+*** Creating br-a1 on hv1
+*** Creating br-a2 on hv2
+*** Creating VXLAN 100 on hv1
+*** Creating VXLAN 100 on hv2
+*** Creating br-b1 on hv1
+*** Creating br-b2 on hv2
+*** Creating VXLAN 200 on hv1
+*** Creating VXLAN 200 on hv2
+*** Creating br-c1 on hv1
+*** Creating br-c2 on hv2
+*** Creating VXLAN 300 on hv1
+*** Creating VXLAN 300 on hv2
+*** Attaching hv1-a to br-a1 on hv1
+*** Attaching hv2-a to br-a2 on hv2
+*** Attaching hv1-b to br-b1 on hv1
+*** Attaching hv2-b to br-b2 on hv2
+*** Attaching hv1-c to br-c1 on hv1
+*** Attaching hv2-c to br-c2 on hv2
+*** Attaching hv2-sensor to br-c2 on hv2
+*** VXLAN configuration completed
+*** Checking VXLAN network readiness
+*** VXLAN network ready after 14.10 seconds
+*** Configuring tenant IPv6 addresses
+*** a1: fd00:1761:10::11/64
+*** a2: fd00:1761:10::12/64
+*** b1: fd00:1761:10::11/64
+*** b2: fd00:1761:10::12/64
+*** cctv: fd00:1761:20::11/64
+*** door: fd00:1761:20::12/64
+*** sensor: fd00:1761:20::13/64
+*** IPv6 configuration completed
+*** Checking IPv6 network readiness
+*** IPv6 network ready after 2.08 seconds
+
+======================================
+         TERAS HUB NETWORK            
+======================================
+Underlay : Triangular topology
+Routing  : OSPF Area 0
+Primary  : hv1 -> hv2
+Backup   : hv1 -> hv3 -> hv2
+--------------------------------------
+Tenant A : VNI 100
+Tenant B : VNI 200
+Tenant C : VNI 300
+======================================
+
+
+================================
+TERAS HUB IPV6 AUTOMATED TEST
+================================
+
+===== TENANT CONNECTIVITY =====
+PING fd00:1761:10::12 (fd00:1761:10::12) 56 data bytes
+64 bytes from fd00:1761:10::12: icmp_seq=1 ttl=64 time=2.25 ms
+64 bytes from fd00:1761:10::12: icmp_seq=2 ttl=64 time=2.25 ms
+64 bytes from fd00:1761:10::12: icmp_seq=3 ttl=64 time=2.21 ms
+
+--- fd00:1761:10::12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.206/2.234/2.253/0.020 ms
+
+
+[PASS] a1 -> fd00:1761:10::12
+PING fd00:1761:10::12 (fd00:1761:10::12) 56 data bytes
+64 bytes from fd00:1761:10::12: icmp_seq=1 ttl=64 time=2.26 ms
+64 bytes from fd00:1761:10::12: icmp_seq=2 ttl=64 time=2.39 ms
+64 bytes from fd00:1761:10::12: icmp_seq=3 ttl=64 time=2.34 ms
+
+--- fd00:1761:10::12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.263/2.333/2.394/0.053 ms
+
+
+[PASS] b1 -> fd00:1761:10::12
+PING fd00:1761:20::12 (fd00:1761:20::12) 56 data bytes
+64 bytes from fd00:1761:20::12: icmp_seq=1 ttl=64 time=2.23 ms
+64 bytes from fd00:1761:20::12: icmp_seq=2 ttl=64 time=2.21 ms
+64 bytes from fd00:1761:20::12: icmp_seq=3 ttl=64 time=2.18 ms
+
+--- fd00:1761:20::12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.178/2.206/2.231/0.021 ms
+
+
+[PASS] cctv -> fd00:1761:20::12
+PING fd00:1761:20::13 (fd00:1761:20::13) 56 data bytes
+64 bytes from fd00:1761:20::13: icmp_seq=1 ttl=64 time=2.18 ms
+64 bytes from fd00:1761:20::13: icmp_seq=2 ttl=64 time=2.18 ms
+64 bytes from fd00:1761:20::13: icmp_seq=3 ttl=64 time=2.23 ms
+
+--- fd00:1761:20::13 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.175/2.194/2.231/0.025 ms
+
+
+[PASS] cctv -> fd00:1761:20::13
+PING fd00:1761:20::13 (fd00:1761:20::13) 56 data bytes
+64 bytes from fd00:1761:20::13: icmp_seq=1 ttl=64 time=0.036 ms
+64 bytes from fd00:1761:20::13: icmp_seq=2 ttl=64 time=0.118 ms
+64 bytes from fd00:1761:20::13: icmp_seq=3 ttl=64 time=0.074 ms
+
+--- fd00:1761:20::13 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.036/0.076/0.118/0.033 ms
+
+
+[PASS] door -> fd00:1761:20::13
+
+===== OVERLAPPING IPv6 IDENTITY =====
+fd00:1761:10::12 dev a1-eth0 lladdr 02:00:00:01:00:12 REACHABLE 
+
+[PASS] a1: IPv6 endpoint identity
+fd00:1761:10::12 dev b1-eth0 lladdr 02:00:00:02:00:12 REACHABLE 
+
+[PASS] b1: IPv6 endpoint identity
+
+===== BUILDING ISOLATION =====
+
+ping: connect: Network is unreachable
+
+[PASS] a1 -> fd00:1761:20::11
+
+ping: connect: Network is unreachable
+
+[PASS] b1 -> fd00:1761:20::11
+
+================================
+IPV6 TEST SUMMARY
+================================
+Passed : 9
+Failed : 0
+Total  : 9
+*** Stopping FRRouting processes
+*** FRRouting stopped
+*** Stopping 0 controllers
+
+*** Stopping 10 links
+..........
+*** Stopping 0 switches
+
+*** Stopping 10 hosts
+hv1 hv2 hv3 a1 a2 b1 b2 cctv door sensor 
+*** Done

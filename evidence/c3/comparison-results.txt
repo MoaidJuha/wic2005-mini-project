@@ -1,0 +1,49 @@
+*** Error setting resource limits. Mininet's performance may be affected.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+C3: measuring static
+C3: measuring openflow
+C3: measuring openflow
+C3: measuring static
+{
+  "static": {
+    "policy_checks": 20,
+    "IPv4_ms": {
+      "n": 24,
+      "median": 0.3225,
+      "p95": 0.425
+    },
+    "IPv6_ms": {
+      "n": 24,
+      "median": 0.1735,
+      "p95": 0.229
+    },
+    "update_ms": {
+      "n": 24,
+      "median": 63.3095,
+      "p95": 75.149
+    }
+  },
+  "openflow": {
+    "policy_checks": 20,
+    "IPv4_ms": {
+      "n": 24,
+      "median": 0.583,
+      "p95": 0.952
+    },
+    "IPv6_ms": {
+      "n": 24,
+      "median": 0.399,
+      "p95": 0.709
+    },
+    "update_ms": {
+      "n": 24,
+      "median": 53.227000000000004,
+      "p95": 56.499
+    }
+  }
+}
