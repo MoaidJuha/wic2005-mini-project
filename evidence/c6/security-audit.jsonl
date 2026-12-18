@@ -1,0 +1,19 @@
+{"timestamp": "2026-12-14T16:53:48.974995+00:00", "event": "auth_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "missing_token"}
+{"timestamp": "2026-12-14T16:53:48.985357+00:00", "event": "auth_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "invalid_token", "token_sha256_prefix": "84964443"}
+{"timestamp": "2026-12-14T16:53:48.994663+00:00", "event": "acl_read", "remote_addr": "127.0.0.1", "method": "GET", "path": "/api/v1/acl", "role": "reader", "backend": "static"}
+{"timestamp": "2026-12-14T16:53:48.998177+00:00", "event": "authz_denied", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "role": "reader", "required_roles": ["operator", "remediator"]}
+{"timestamp": "2026-12-14T16:53:49.001268+00:00", "event": "validation_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "role": "operator", "error": "port must be one of [8080, 8081]"}
+{"timestamp": "2026-12-14T16:53:49.003957+00:00", "event": "validation_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "role": "operator", "error": "backend must be one of ['openflow', 'static']"}
+{"timestamp": "2026-12-14T16:53:49.006794+00:00", "event": "validation_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "role": "operator", "error": "port must be one of [8080, 8081]"}
+{"timestamp": "2026-12-14T16:53:49.043119+00:00", "event": "acl_applied", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "role": "operator", "backend": "static", "port": 8081}
+{"timestamp": "2026-12-14T16:53:49.595522+00:00", "event": "acl_applied", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "role": "remediator", "backend": "static", "port": 8080}
+{"timestamp": "2026-12-14T16:53:49.862028+00:00", "event": "auth_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "missing_token"}
+{"timestamp": "2026-12-14T16:53:49.866952+00:00", "event": "auth_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "missing_token"}
+{"timestamp": "2026-12-14T16:53:49.869895+00:00", "event": "auth_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "missing_token"}
+{"timestamp": "2026-12-14T16:53:49.872461+00:00", "event": "auth_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "missing_token"}
+{"timestamp": "2026-12-14T16:53:49.875012+00:00", "event": "auth_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "missing_token"}
+{"timestamp": "2026-12-14T16:53:49.877759+00:00", "event": "auth_failed", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "missing_token"}
+{"timestamp": "2026-12-14T16:53:49.880461+00:00", "event": "rate_limited", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "retry_after_sec": 10}
+{"timestamp": "2026-12-14T16:53:49.884423+00:00", "event": "rate_limited", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "retry_after_sec": 10}
+{"timestamp": "2026-12-14T16:53:49.887010+00:00", "event": "rate_limited", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "retry_after_sec": 10}
+{"timestamp": "2026-12-14T16:53:49.889736+00:00", "event": "rate_limited", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "retry_after_sec": 10}

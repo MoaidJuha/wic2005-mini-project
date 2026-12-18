@@ -7,9 +7,15 @@ RUN apt-get update && apt-get install -y \
     openvswitch-switch \
     frr \
     frr-pythontools \
+    nftables \
+    ethtool \
     python3 \
     python3-pip \
     python3-venv \
+    python3-flask \
+    python3-prometheus-client \
+    python3-requests \
+    python3-yaml \
     iproute2 \
     iputils-ping \
     traceroute \
@@ -24,10 +30,6 @@ RUN apt-get update && apt-get install -y \
     curl \
     netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
-
-WORKDIR /workspace
-
-CMD ["/bin/bash"]
 
 WORKDIR /workspace
 

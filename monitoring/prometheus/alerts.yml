@@ -1,0 +1,54 @@
+groups:
+  - name: teras-hub-closed-loop
+    rules:
+      - alert: SensorACLDrift
+        expr: teras_lab_ready == 1 and teras_acl_compliant == 0
+        for: 10s
+        labels:
+          severity: critical
+          auto_remediate: "true"
+          target: sensor-acl
+        annotations:
+          summary: "Building sensor ACL drifted from intended policy"
+          description: "teras_acl_compliant has been 0 for at least 10s while lab is ready."
+
+      - alert: SensorAccessBypass
+        expr: teras_lab_ready == 1 and teras_security_probe_blocked{source="cctv",target="sensor"} == 0
+        for: 5s
+        labels:
+          severity: critical
+          auto_remediate: "true"
+          target: sensor-acl
+        annotations:
+          summary: "Unauthorized cctv client can reach building sensor"
+          description: "Security probe from cctv to sensor succeeded; triggering ACL remediation."
+
+      - alert: RemediationCircuitBreakerOpen
+        expr: teras_remediation_circuit_breaker_open == 1
+        for: 0s
+        labels:
+          severity: page
+          auto_remediate: "false"
+        annotations:
+          summary: "Auto-remediation circuit breaker tripped"
+          description: "Maximum remediation retries exceeded within window; manual intervention required."
+
+      - alert: UnderlayOSPFDegraded
+        expr: teras_lab_ready == 1 and teras_ospf_neighbors_full < 2
+        for: 10s
+        labels:
+          severity: warning
+          auto_remediate: "false"
+        annotations:
+          summary: "OSPF Full neighbor count dropped below 2 on {{ $labels.node }}"
+          description: "Underlay router {{ $labels.node }} has {{ $value }} Full OSPF neighbors."
+
+      - alert: ControlPlaneAPIBruteForce
+        expr: increase(teras_api_auth_failures_total[1m]) >= 3 or increase(teras_api_rate_limited_total[1m]) >= 1
+        for: 0s
+        labels:
+          severity: warning
+          auto_remediate: "false"
+        annotations:
+          summary: "Repeated unauthorized or rate-limited requests to control-plane API"
+          description: "Control-plane API detected repeated auth failures or rate limiting within 1 minute."

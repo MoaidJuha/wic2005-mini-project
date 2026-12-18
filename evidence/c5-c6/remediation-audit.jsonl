@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-14T16:59:23.901918+00:00", "event": "remediation_succeeded", "circuit_breaker_open": false, "recent_attempts_in_window": 1, "alertname": "SensorACLDrift", "drift_reason": "nftables read failed: Command '('mnexec', '-a', '81', 'nft', 'list', 'table', 'inet', 'teras_c3')' returned non-zero exit status 1.", "mode": "api", "duration_sec": 0.3291}
