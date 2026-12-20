@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/moaidjuha/wic2005-mini-project
+plugins: platformdirs-4.13.5, anyio-4.16.0
+collecting ... collected 11 items
+
+tests/test_c4.py::test_state_initial PASSED                              [  9%]
+tests/test_c4.py::test_apply_requires_if_match PASSED                    [ 18%]
+tests/test_c4.py::test_apply_succeeds PASSED                             [ 27%]
+tests/test_c4.py::test_apply_rejects_stale_version PASSED                [ 36%]
+tests/test_c4.py::test_apply_idempotent PASSED                           [ 45%]
+tests/test_c4.py::test_history_records_rejection PASSED                  [ 54%]
+tests/test_c4.py::test_reset PASSED                                      [ 63%]
+tests/test_c4.py::test_state_lock_serializes PASSED                      [ 72%]
+tests/test_c4.py::test_curveball_concurrent_applies PASSED               [ 81%]
+tests/test_c4.py::test_yang_accepts_intent PASSED                        [ 90%]
+tests/test_c4.py::test_yang_rejects_bad_intent PASSED                    [100%]
+
+============================== 11 passed in 0.30s ==============================
