@@ -134,9 +134,19 @@ def main():
         print("DRY-RUN: not applying")
         return 0
 
-    result = apply(intent, state)
-    if result.get("conflict"):
-        print(f"CONFLICT: current version {result['current']['current_version']}")
+    for attempt in range(3):
+        result = apply(intent, state)
+        if not result.get("conflict"):
+            break
+        print(f"CONFLICT: version {state['version']} is stale; re-planning")
+        state = get_state()
+        diff = plan(intent, state)
+        if not diff:
+            print("PLAN: no changes needed after re-plan")
+            return 0
+        print(f"REPLAN: retry {attempt+1}/3 against version {state['version']}")
+    else:
+        print("CONFLICT: gave up after 3 attempts")
         return 2
     if result.get("error"):
         print(f"ERROR: {result}")
