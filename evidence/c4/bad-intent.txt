@@ -1,0 +1,4 @@
+=== bad intent rejected by yanglint ===
+CHECK: validating tests/fixtures/bad-intent.yaml against network.yang
+INVALID: libyang err : Tenant combination does not match the Teras Hub contract. (/network:intent/tenant[id='building'])
+YANGLINT[E]: Failed to parse input data file "/tmp/tmp9bx5mdiz.json".

@@ -36,7 +36,7 @@ module network {
       }
 
       leaf subnet {
-        type string { pattern "10\.61\.(10|20)\.0/24"; }
+        type string { pattern '10\.61\.(10|20)\.0/24'; }
         mandatory true;
       }
 

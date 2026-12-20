@@ -1,0 +1,23 @@
+=== drift: direct API change, then pipeline repairs ===
+{"acl":{"backend":"static","port":8081},"reset":true,"version":0}
+
+CHECK: validating intent/intent.yaml against network.yang
+CHECK: ok
+STATE: version 0, acl {'backend': 'static', 'port': 8081}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8081}, "to": {"backend": "static", "port": 8080}}}
+APPLIED: version 1
+VERIFY: ok (version 1)
+=== hand change (bypassing pipeline) ===
+{"acl":{"backend":"openflow","port":8081},"acl_apply_ok":false,"version":2}
+
+=== pipeline detects and repairs ===
+CHECK: validating intent/intent.yaml against network.yang
+CHECK: ok
+STATE: version 2, acl {'backend': 'openflow', 'port': 8081}
+PLAN: {"acl": {"from": {"backend": "openflow", "port": 8081}, "to": {"backend": "static", "port": 8080}}}
+APPLIED: version 3
+VERIFY: ok (version 3)
+CHECK: validating intent/intent.yaml against network.yang
+CHECK: ok
+STATE: version 3, acl {'backend': 'static', 'port': 8080}
+PLAN: no changes needed (idempotent)

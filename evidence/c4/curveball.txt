@@ -1,0 +1,8 @@
+=== curveball: two concurrent applies, same If-Match ===
+{"acl":{"backend":"static","port":8081},"reset":true,"version":0}
+
+{"acl":{"backend":"static","port":8080},"acl_apply_ok":false,"version":1}
+{"current_acl":{"backend":"static","port":8080},"current_version":1,"error":"conflict"}
+
+=== history: both attempts recorded ===
+{"entries":[{"accepted":true,"acl":{"backend":"static","port":8080},"acl_apply_ok":false,"event":"apply","ts":"2026-12-20T10:16:23+00:00","version_from":0,"version_to":1},{"event":"reset","ts":"2026-12-20T10:16:23+00:00","version_to":0},{"accepted":true,"acl":{"backend":"static","port":8080},"acl_apply_ok":false,"event":"apply","ts":"2026-12-20T10:16:23+00:00","version_from":0,"version_to":1},{"accepted":true,"acl":{"backend":"openflow","port":8081},"acl_apply_ok":false,"event":"apply","ts":"2026-12-20T10:16:24+00:00","version_from":1,"version_to":2},{"accepted":true,"acl":{"backend":"static","port":8080},"acl_apply_ok":false,"event":"apply","ts":"2026-12-20T10:16:24+00:00","version_from":2,"version_to":3},{"event":"reset","ts":"2026-12-20T10:16:24+00:00","version_to":0},{"accepted":true,"acl":{"backend":"static","port":8080},"acl_apply_ok":false,"event":"apply","ts":"2026-12-20T10:16:24+00:00","version_from":0,"version_to":1},{"accepted":false,"current_version":1,"event":"apply","got_version":0,"reason":"stale_version","ts":"2026-12-20T10:16:24+00:00"}]}

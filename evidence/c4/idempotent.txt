@@ -1,0 +1,11 @@
+=== pipeline idempotence: second run is a no-op ===
+CHECK: validating intent/intent.yaml against network.yang
+CHECK: ok
+STATE: version 0, acl {'backend': 'static', 'port': 8081}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8081}, "to": {"backend": "static", "port": 8080}}}
+APPLIED: version 1
+VERIFY: ok (version 1)
+CHECK: validating intent/intent.yaml against network.yang
+CHECK: ok
+STATE: version 1, acl {'backend': 'static', 'port': 8080}
+PLAN: no changes needed (idempotent)

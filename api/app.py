@@ -114,13 +114,16 @@ def create_app():
             return jsonify({"error": "invalid_acl", "detail": err_acl}), 400
         new_acl = {"backend": clean["backend"], "port": clean["port"]}
         raw_version = request.headers.get("If-Match", "").strip('"')
+        allow_unsafe = os.environ.get("TERAS_ALLOW_UNSAFE_APPLY", "") == "1"
         try:
-            want = int(raw_version)
-        except (ValueError, TypeError):
+            want = int(raw_version) if raw_version else None
+        except ValueError:
+            want = None
+        if want is None and not allow_unsafe:
             return jsonify({"error": "if_match_required"}), 428
 
         with state_lock(write=True) as data:
-            if want != data["version"]:
+            if want is not None and want != data["version"]:
                 _append_history({
                     "ts": _now(), "event": "apply", "accepted": False,
                     "reason": "stale_version",
@@ -151,6 +154,7 @@ def create_app():
                 "ts": _now(), "event": "apply", "accepted": True,
                 "version_from": want, "version_to": data["version"],
                 "acl": new_acl, "acl_apply_ok": applied,
+                "unsafe_bypass": want is None,
             })
             return jsonify({
                 "version": data["version"], "acl": new_acl,

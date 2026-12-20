@@ -1,0 +1,18 @@
+=== BEFORE THE FIX: TERAS_ALLOW_UNSAFE_APPLY=1 (safety bypass, demo only) ===
+Scenario: two contractors both call POST /apply without If-Match.
+Both get 200. The last write silently overwrites the first.
+
+--- reset to version 0 ---
+{"acl":{"backend":"static","port":8081},"reset":true,"version":0}
+
+--- contractor A: apply {static,8080} (no If-Match) ---
+{"acl":{"backend":"static","port":8080},"acl_apply_ok":false,"version":1}
+
+--- contractor B: apply {openflow,8081} (no If-Match) ---
+{"acl":{"backend":"openflow","port":8081},"acl_apply_ok":false,"version":2}
+
+--- final state: only B's plan survives; A's approved change is silently lost ---
+{"acl":{"backend":"openflow","port":8081},"updated_at":"2026-12-20T10:33:26+00:00","version":2}
+
+--- history: both 'accepted: true', no rejections, unsafe_bypass marked ---
+{"entries":[{"event":"reset","ts":"2026-12-20T10:33:26+00:00","version_to":0},{"accepted":true,"acl":{"backend":"static","port":8080},"acl_apply_ok":false,"event":"apply","ts":"2026-12-20T10:33:26+00:00","unsafe_bypass":true,"version_from":null,"version_to":1},{"accepted":true,"acl":{"backend":"openflow","port":8081},"acl_apply_ok":false,"event":"apply","ts":"2026-12-20T10:33:26+00:00","unsafe_bypass":true,"version_from":null,"version_to":2}]}
