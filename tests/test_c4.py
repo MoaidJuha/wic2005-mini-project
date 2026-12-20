@@ -153,15 +153,15 @@ def test_curveball_concurrent_applies(tmp_path, monkeypatch):
         v0 = req.get(f"{base}/state", headers=_auth("reader"), timeout=5).json()["version"]
         results = []
 
-        def submit(p):
+        def submit(payload):
             r = req.post(f"{base}/apply",
                          headers={**_auth("operator"), "If-Match": str(v0)},
-                         json={"acl": {"backend": "static", "port": p}},
+                         json={"acl": payload},
                          timeout=5)
             results.append(r.status_code)
 
-        t1 = threading.Thread(target=submit, args=(8080,))
-        t2 = threading.Thread(target=submit, args=(8081,))
+        t1 = threading.Thread(target=submit, args=({"backend": "openflow", "port": 8081},))
+        t2 = threading.Thread(target=submit, args=({"backend": "static", "port": 8080},))
         t1.start(); t2.start()
         t1.join(); t2.join()
         assert results.count(200) == 1
