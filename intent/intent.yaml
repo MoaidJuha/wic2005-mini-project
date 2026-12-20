@@ -1,0 +1,22 @@
+version: 1
+
+tenants:
+  - id: startup
+    vni: 100
+    subnet: 10.61.10.0/24
+    isolation: true
+    tenants-blocked: false
+  - id: research
+    vni: 200
+    subnet: 10.61.10.0/24
+    isolation: true
+    tenants-blocked: false
+  - id: building
+    vni: 300
+    subnet: 10.61.20.0/24
+    isolation: true
+    tenants-blocked: true
+
+acl:
+  backend: static
+  port: 8080
