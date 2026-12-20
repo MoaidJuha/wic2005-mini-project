@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-18T11:15:56.227662+00:00", "event": "auth_failed", "remote_addr": "172.19.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "missing_token"}
+{"timestamp": "2026-12-18T11:15:56.241552+00:00", "event": "auth_failed", "remote_addr": "172.19.0.1", "method": "POST", "path": "/api/v1/acl", "reason": "invalid_token", "token_sha256_prefix": "53150c1a"}
+{"timestamp": "2026-12-18T11:15:56.248564+00:00", "event": "authz_denied", "remote_addr": "172.19.0.1", "method": "POST", "path": "/api/v1/acl", "role": "reader", "required_roles": ["operator", "remediator"]}
+{"timestamp": "2026-12-18T11:15:56.261849+00:00", "event": "acl_read", "remote_addr": "172.19.0.1", "method": "GET", "path": "/api/v1/acl", "role": "reader", "backend": "static"}
+{"timestamp": "2026-12-18T11:16:20.610470+00:00", "event": "acl_applied", "remote_addr": "127.0.0.1", "method": "POST", "path": "/api/v1/acl", "role": "remediator", "backend": "static", "port": 8080}

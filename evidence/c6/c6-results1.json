@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-18T11:04:16.262655+00:00",
+  "before_protection": {
+    "unauthenticated_post_status": 200,
+    "door_8080_blocked_by_attacker": true,
+    "door_8081_opened_by_attacker": true
+  },
+  "after_protection": {
+    "fail_closed_placeholder_rejected": true,
+    "missing_token_status": 401,
+    "forged_token_status": 401,
+    "reader_get_status": 200,
+    "reader_post_status": 403,
+    "invalid_payload_statuses": [
+      400,
+      400,
+      400
+    ],
+    "operator_apply_8081_status": 200,
+    "remediator_restore_8080_status": 200,
+    "rate_limit_429_count": 4,
+    "retry_after_header_present": true,
+    "audit_log_raw_token_leaks": 0
+  },
+  "secret_hygiene": {
+    "synthetic_leaks_detected": 2,
+    "repo_findings_count": 0
+  },
+  "passed": true
+}
