@@ -1,0 +1,75 @@
+module network {
+  yang-version 1.1;
+  namespace "urn:teras-hub:network";
+  prefix th;
+
+  organization "Teras Hub";
+  description "Intent schema for the Teras Hub programmable network.";
+
+  revision 2026-12-20 {
+    description "Initial revision.";
+  }
+
+  container intent {
+    leaf version {
+      type uint16 { range "1..99"; }
+      mandatory true;
+    }
+
+    list tenant {
+      key "id";
+      min-elements 3;
+      max-elements 3;
+
+      leaf id {
+        type enumeration {
+          enum startup;
+          enum research;
+          enum building;
+        }
+        mandatory true;
+      }
+
+      leaf vni {
+        type uint32 { range "1..16777215"; }
+        mandatory true;
+      }
+
+      leaf subnet {
+        type string { pattern "10\.61\.(10|20)\.0/24"; }
+        mandatory true;
+      }
+
+      leaf isolation {
+        type boolean;
+        mandatory true;
+      }
+
+      leaf tenants-blocked {
+        type boolean;
+        mandatory true;
+      }
+
+      must "(id = 'startup' and vni = 100 and subnet = '10.61.10.0/24' and isolation = 'true' and tenants-blocked = 'false') or " +
+           "(id = 'research' and vni = 200 and subnet = '10.61.10.0/24' and isolation = 'true' and tenants-blocked = 'false') or " +
+           "(id = 'building' and vni = 300 and subnet = '10.61.20.0/24' and isolation = 'true' and tenants-blocked = 'true')" {
+        error-message "Tenant combination does not match the Teras Hub contract.";
+      }
+    }
+
+    container acl {
+      leaf backend {
+        type enumeration {
+          enum static;
+          enum openflow;
+        }
+        mandatory true;
+      }
+
+      leaf port {
+        type uint16 { range "8080..8081"; }
+        mandatory true;
+      }
+    }
+  }
+}
