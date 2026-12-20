@@ -23,6 +23,7 @@ def _setup_env(tmp_path, monkeypatch):
     monkeypatch.setenv("TERAS_API_OPERATOR_TOKEN", "t-operator-" + "b" * 16)
     monkeypatch.setenv("TERAS_API_REMEDIATOR_TOKEN", "t-remediator-" + "c" * 16)
     monkeypatch.setenv("TERAS_API_RATE_LIMIT_MAX", "100000")
+    monkeypatch.setenv("TERAS_SECURITY_AUDIT_LOG", str(tmp_path / "security-audit.jsonl"))
     monkeypatch.setenv("TERAS_API_RATE_LIMIT_WINDOW_SEC", "1")
 
 
