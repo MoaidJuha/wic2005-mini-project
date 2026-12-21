@@ -17,7 +17,20 @@ if str(REPO_ROOT) not in sys.path:
 
 
 def _setup_env(tmp_path, monkeypatch):
-    monkeypatch.setenv("TERAS_STATE_PATH", str(tmp_path / "state.json"))
+    monkeypatch.setenv(
+    "TERAS_C4_STATE_PATH",
+    str(tmp_path / "state.json")
+    )
+
+    monkeypatch.setenv(
+    "TERAS_INTENDED_SENSOR_PORT",
+    "8081"
+    )
+
+    monkeypatch.setenv(
+    "TERAS_ACL_BACKEND",
+    "static"
+    )
     monkeypatch.setenv("TERAS_HISTORY_PATH", str(tmp_path / "history.jsonl"))
     monkeypatch.setenv("TERAS_API_READER_TOKEN", "t-reader-" + "a" * 16)
     monkeypatch.setenv("TERAS_API_OPERATOR_TOKEN", "t-operator-" + "b" * 16)
@@ -38,13 +51,34 @@ def _auth(role):
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    _setup_env(tmp_path, monkeypatch)
-    import api.app
-    importlib.reload(api.app)
-    app = api.app.create_app()
-    with app.test_client() as c:
-        yield c
 
+    _setup_env(tmp_path, monkeypatch)
+
+    import api.app
+
+    importlib.reload(api.app)
+
+    # Mock the real network operations for
+    # standalone API logic testing.
+    monkeypatch.setattr(
+        api.app,
+        "_try_apply_acl",
+        lambda backend, port: (True, None)
+    )
+
+    monkeypatch.setattr(
+        api.app,
+        "_verify_live_acl",
+        lambda config: (True, "Mock ACL verified")
+    )
+
+    app = api.app.create_app()
+
+    app.config["TESTING"] = True
+
+    with app.test_client() as c:
+
+        yield c
 
 def test_state_initial(client):
     r = client.get("/state", headers=_auth("reader"))

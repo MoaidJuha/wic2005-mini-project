@@ -1,0 +1,352 @@
+*** Error setting resource limits. Mininet's performance may be affected.
+*** Creating underlay routers
+*** Creating primary path: hv1 <-> hv2
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating backup path: hv1 <-> hv3
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating backup path: hv2 <-> hv3
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+(100.00Mbit 1ms delay) *** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Creating tenant hosts
+*** Configuring hosts
+hv1 hv2 hv3 a1 a2 b1 b2 cctv door sensor 
+*** Starting controller
+
+*** Starting 0 switches
+
+*** Configuring underlay IPv4 addresses
+*** Configuring loopback addresses
+*** Underlay configuration completed
+*** Starting OSPF routing
+*** Starting FRRouting on hv1
+*** FRRouting started on hv1
+*** Starting FRRouting on hv2
+*** FRRouting started on hv2
+*** Starting FRRouting on hv3
+*** FRRouting started on hv3
+*** Waiting for OSPF convergence
+*** OSPF startup completed
+*** Configuring tenant overlays
+*** Creating br-a1 on hv1
+*** Creating br-a2 on hv2
+*** Creating VXLAN 100 on hv1
+*** Creating VXLAN 100 on hv2
+*** Creating br-b1 on hv1
+*** Creating br-b2 on hv2
+*** Creating VXLAN 200 on hv1
+*** Creating VXLAN 200 on hv2
+*** Creating br-c1 on hv1
+*** Creating br-c2 on hv2
+*** Creating VXLAN 300 on hv1
+*** Creating VXLAN 300 on hv2
+*** Attaching hv1-a to br-a1 on hv1
+*** Attaching hv2-a to br-a2 on hv2
+*** Attaching hv1-b to br-b1 on hv1
+*** Attaching hv2-b to br-b2 on hv2
+*** Attaching hv1-c to br-c1 on hv1
+*** Attaching hv2-c to br-c2 on hv2
+*** Attaching hv2-sensor to br-c2 on hv2
+*** VXLAN configuration completed
+*** Checking VXLAN network readiness
+*** VXLAN network ready after 14.09 seconds
+*** Configuring tenant IPv6 addresses
+*** a1: fd00:1761:10::11/64
+*** a2: fd00:1761:10::12/64
+*** b1: fd00:1761:10::11/64
+*** b2: fd00:1761:10::12/64
+*** cctv: fd00:1761:20::11/64
+*** door: fd00:1761:20::12/64
+*** sensor: fd00:1761:20::13/64
+*** IPv6 configuration completed
+*** Checking IPv6 network readiness
+*** IPv6 network ready after 2.09 seconds
+
+======================================
+         TERAS HUB NETWORK            
+======================================
+Underlay : Triangular topology
+Routing  : OSPF Area 0
+Primary  : hv1 -> hv2
+Backup   : hv1 -> hv3 -> hv2
+--------------------------------------
+Tenant A : VNI 100
+Tenant B : VNI 200
+Tenant C : VNI 300
+======================================
+
+
+================================
+TERAS HUB C2 AUTOMATED TEST
+================================
+
+===== SAME-TENANT CONNECTIVITY =====
+
+Source: a1
+Destination: 10.61.10.12
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=2.14 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=2.18 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=2.19 ms
+
+--- 10.61.10.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.135/2.169/2.192/0.024 ms
+
+
+[PASS] a1 -> 10.61.10.12 (expected reachable: True)
+
+Source: b1
+Destination: 10.61.10.12
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=2.17 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=2.31 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=2.69 ms
+
+--- 10.61.10.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 2.173/2.392/2.690/0.218 ms
+
+
+[PASS] b1 -> 10.61.10.12 (expected reachable: True)
+
+Source: cctv
+Destination: 10.61.20.12
+PING 10.61.20.12 (10.61.20.12) 56(84) bytes of data.
+64 bytes from 10.61.20.12: icmp_seq=1 ttl=64 time=2.17 ms
+64 bytes from 10.61.20.12: icmp_seq=2 ttl=64 time=2.17 ms
+64 bytes from 10.61.20.12: icmp_seq=3 ttl=64 time=2.24 ms
+
+--- 10.61.20.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.166/2.192/2.238/0.032 ms
+
+
+[PASS] cctv -> 10.61.20.12 (expected reachable: True)
+
+Source: cctv
+Destination: 10.61.20.13
+PING 10.61.20.13 (10.61.20.13) 56(84) bytes of data.
+64 bytes from 10.61.20.13: icmp_seq=1 ttl=64 time=2.13 ms
+64 bytes from 10.61.20.13: icmp_seq=2 ttl=64 time=2.19 ms
+64 bytes from 10.61.20.13: icmp_seq=3 ttl=64 time=2.17 ms
+
+--- 10.61.20.13 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.134/2.165/2.191/0.023 ms
+
+
+[PASS] cctv -> 10.61.20.13 (expected reachable: True)
+
+Source: door
+Destination: 10.61.20.13
+PING 10.61.20.13 (10.61.20.13) 56(84) bytes of data.
+64 bytes from 10.61.20.13: icmp_seq=1 ttl=64 time=0.029 ms
+64 bytes from 10.61.20.13: icmp_seq=2 ttl=64 time=0.103 ms
+64 bytes from 10.61.20.13: icmp_seq=3 ttl=64 time=0.167 ms
+
+--- 10.61.20.13 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.029/0.099/0.167/0.056 ms
+
+
+[PASS] door -> 10.61.20.13 (expected reachable: True)
+
+===== OVERLAPPING IP IDENTITY =====
+10.61.10.12 dev a1-eth0 lladdr 02:00:00:01:00:12 REACHABLE 
+
+[PASS] a1: correct endpoint MAC 02:00:00:01:00:12
+10.61.10.12 dev b1-eth0 lladdr 02:00:00:02:00:12 REACHABLE 
+
+[PASS] b1: correct endpoint MAC 02:00:00:02:00:12
+
+===== CROSS-TENANT PACKET LEAKAGE =====
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=2.14 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=2.31 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=2.45 ms
+
+--- 10.61.10.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.137/2.300/2.454/0.129 ms
+
+
+
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on b2-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+0 packets captured
+0 packets received by filter
+0 packets dropped by kernel
+
+[PASS] Tenant A ICMP traffic does not leak into Tenant B
+
+===== BUILDING SYSTEM ISOLATION =====
+
+Source: a1
+Destination: 10.61.20.11
+
+ping: connect: Network is unreachable
+
+[PASS] a1 -> 10.61.20.11 (expected reachable: False)
+
+Source: a2
+Destination: 10.61.20.12
+
+ping: connect: Network is unreachable
+
+[PASS] a2 -> 10.61.20.12 (expected reachable: False)
+
+Source: b1
+Destination: 10.61.20.11
+
+ping: connect: Network is unreachable
+
+[PASS] b1 -> 10.61.20.11 (expected reachable: False)
+
+Source: b2
+Destination: 10.61.20.13
+
+ping: connect: Network is unreachable
+
+[PASS] b2 -> 10.61.20.13 (expected reachable: False)
+
+===== PRIMARY PATH =====
+10.61.255.2 via 10.61.1.2 dev hv1-eth0 src 10.61.1.1 uid 0 
+    cache 
+
+[PASS] hv1: route to 10.61.255.2 via 10.61.1.2
+
+===== BACKUP PATH =====
+[PASS] Backup route converged
+10.61.255.2 via 10.61.1.6 dev hv1-eth1 src 10.61.1.5 uid 0 
+    cache 
+
+[PASS] hv1: route to 10.61.255.2 via 10.61.1.6
+
+Source: a1
+Destination: 10.61.10.12
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=4.42 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=4.26 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=4.21 ms
+
+--- 10.61.10.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 4.214/4.296/4.420/0.088 ms
+
+
+[PASS] a1 -> 10.61.10.12 (expected reachable: True)
+
+Source: b1
+Destination: 10.61.10.12
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=4.23 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=4.50 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=4.48 ms
+
+--- 10.61.10.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 4.226/4.401/4.503/0.124 ms
+
+
+[PASS] b1 -> 10.61.10.12 (expected reachable: True)
+
+Source: cctv
+Destination: 10.61.20.12
+PING 10.61.20.12 (10.61.20.12) 56(84) bytes of data.
+64 bytes from 10.61.20.12: icmp_seq=1 ttl=64 time=4.25 ms
+64 bytes from 10.61.20.12: icmp_seq=2 ttl=64 time=4.32 ms
+64 bytes from 10.61.20.12: icmp_seq=3 ttl=64 time=4.53 ms
+
+--- 10.61.20.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 4.253/4.365/4.526/0.116 ms
+
+
+[PASS] cctv -> 10.61.20.12 (expected reachable: True)
+
+===== RESTORE PRIMARY PATH =====
+[PASS] Primary route recovered
+10.61.255.2 via 10.61.1.2 dev hv1-eth0 src 10.61.1.1 uid 0 
+    cache 
+
+[PASS] hv1: route to 10.61.255.2 via 10.61.1.2
+
+===== POST-FAILOVER CONNECTIVITY =====
+
+Source: a1
+Destination: 10.61.10.12
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=2.15 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=2.21 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=2.17 ms
+
+--- 10.61.10.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.154/2.180/2.214/0.025 ms
+
+
+[PASS] a1 -> 10.61.10.12 (expected reachable: True)
+
+Source: b1
+Destination: 10.61.10.12
+PING 10.61.10.12 (10.61.10.12) 56(84) bytes of data.
+64 bytes from 10.61.10.12: icmp_seq=1 ttl=64 time=2.14 ms
+64 bytes from 10.61.10.12: icmp_seq=2 ttl=64 time=2.25 ms
+64 bytes from 10.61.10.12: icmp_seq=3 ttl=64 time=2.42 ms
+
+--- 10.61.10.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.142/2.270/2.415/0.112 ms
+
+
+[PASS] b1 -> 10.61.10.12 (expected reachable: True)
+
+Source: cctv
+Destination: 10.61.20.12
+PING 10.61.20.12 (10.61.20.12) 56(84) bytes of data.
+64 bytes from 10.61.20.12: icmp_seq=1 ttl=64 time=2.14 ms
+64 bytes from 10.61.20.12: icmp_seq=2 ttl=64 time=2.19 ms
+64 bytes from 10.61.20.12: icmp_seq=3 ttl=64 time=2.21 ms
+
+--- 10.61.20.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.137/2.177/2.209/0.030 ms
+
+
+[PASS] cctv -> 10.61.20.12 (expected reachable: True)
+
+===== POST-FAILOVER ISOLATION =====
+
+Source: a1
+Destination: 10.61.20.11
+
+ping: connect: Network is unreachable
+
+[PASS] a1 -> 10.61.20.11 (expected reachable: False)
+
+Source: b1
+Destination: 10.61.20.11
+
+ping: connect: Network is unreachable
+
+[PASS] b1 -> 10.61.20.11 (expected reachable: False)
+
+================================
+TEST SUMMARY
+================================
+Passed : 25
+Failed : 0
+Total  : 25
+*** Stopping FRRouting processes
+*** FRRouting stopped
+*** Stopping 0 controllers
+
+*** Stopping 10 links
+..........
+*** Stopping 0 switches
+
+*** Stopping 10 hosts
+hv1 hv2 hv3 a1 a2 b1 b2 cctv door sensor 
+*** Done

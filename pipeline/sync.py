@@ -20,9 +20,9 @@ READER_TOKEN = os.environ.get("TERAS_API_READER_TOKEN", "")
 
 
 def auth(token):
+
     return {
-        "Authorization": f"Bearer {token}",
-        "X-API-Token": token,
+        "Authorization": f"Bearer {token}"
     }
 
 
@@ -78,9 +78,26 @@ def get_state():
 
 
 def plan(intent, state):
+
     diff = {}
+
     if state["acl"] != intent["acl"]:
-        diff["acl"] = {"from": state["acl"], "to": intent["acl"]}
+
+        diff["acl"] = {
+            "from": state["acl"],
+            "to": intent["acl"]
+        }
+
+    if not state.get("live_compliant", False):
+
+        diff["live_drift"] = {
+            "reason": state.get(
+                "verification_reason",
+                "Live state not verified"
+            ),
+            "desired": intent["acl"]
+        }
+
     return diff
 
 
@@ -100,8 +117,15 @@ def apply(intent, state):
 
 
 def verify(intent):
+
     state = get_state()
-    return state["acl"] == intent["acl"], state
+
+    verified = (
+        state["acl"] == intent["acl"]
+        and state.get("live_compliant") is True
+    )
+
+    return verified, state
 
 
 def main():
@@ -130,33 +154,32 @@ def main():
 
     if args.plan_only:
         return 0
+
     if args.dry_run:
         print("DRY-RUN: not applying")
         return 0
 
-    for attempt in range(3):
-        result = apply(intent, state)
-        if not result.get("conflict"):
-            break
-        print(f"CONFLICT: version {state['version']} is stale; re-planning")
-        state = get_state()
-        diff = plan(intent, state)
-        if not diff:
-            print("PLAN: no changes needed after re-plan")
-            return 0
-        print(f"REPLAN: retry {attempt+1}/3 against version {state['version']}")
-    else:
-        print("CONFLICT: gave up after 3 attempts")
+    result = apply(intent, state)
+
+    if result.get("conflict"):
+        print(
+            f"CONFLICT: current version "
+            f"{result['current']['current_version']}"
+        )
         return 2
+
     if result.get("error"):
         print(f"ERROR: {result}")
         return 4
+
     print(f"APPLIED: version {result['version']}")
 
     ok, checked = verify(intent)
+
     if not ok:
         print("VERIFY FAILED:", checked)
         return 3
+
     print(f"VERIFY: ok (version {checked['version']})")
     return 0
 

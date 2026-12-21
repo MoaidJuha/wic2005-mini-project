@@ -68,8 +68,60 @@ configuration drift and support idempotent execution.
 
 To be completed by the group.
 
-## Deployment
+## C1–C6 System Integration
 
-Rebuild instructions will be documented once the
-network implementation is complete.
+The Teras Hub system integrates six components into a
+programmable network with automated configuration, monitoring,
+access control and secure remediation.
+
+| Component | Function |
+|-----------|----------|
+| C1 | Network intent and YANG validation |
+| C2 | Mininet topology, OSPF, VXLAN and IPv6 |
+| C3 | Static and OpenFlow access control |
+| C4 | Configuration validation, planning, application and verification |
+| C5 | Monitoring, drift detection and closed-loop remediation |
+| C6 | API authentication, authorization and security auditing |
+
+### Integration Workflow
+
+1. C1 defines and validates the desired network intent.
+2. C4 compares the desired ACL configuration with the current state.
+3. C6 authenticates and authorizes configuration requests.
+4. C3 applies the ACL policy to the live C2 network.
+5. C4 verifies the actual network configuration.
+6. C5 monitors network health and detects configuration drift.
+7. C5 restores the approved ACL policy through the secured API.
+
+### Current Implementation Scope
+
+The configuration pipeline manages live ACL policies.
+The underlying topology is constructed using the C2 topology
+modules. Static ACL is used for the integrated monitoring and
+remediation system, while OpenFlow is evaluated separately in C3.
+
+### Deployment
+
+Start the integrated system:
+
+    docker compose up -d --build
+
+Check container status:
+
+    docker compose ps
+
+Stop the system:
+
+    docker compose down
+
+### Testing Evidence
+
+Integration and regression test results are stored in:
+
+- evidence/c2/
+- evidence/c3/
+- evidence/c4/
+- evidence/c5/
+- evidence/c6/
+- evidence/integration/
 

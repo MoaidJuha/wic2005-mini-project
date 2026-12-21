@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace
+collecting ... collected 11 items / 1 deselected / 10 selected
+
+tests/test_c4.py::test_state_initial PASSED                              [ 10%]
+tests/test_c4.py::test_apply_requires_if_match PASSED                    [ 20%]
+tests/test_c4.py::test_apply_succeeds PASSED                             [ 30%]
+tests/test_c4.py::test_apply_rejects_stale_version PASSED                [ 40%]
+tests/test_c4.py::test_apply_idempotent PASSED                           [ 50%]
+tests/test_c4.py::test_history_records_rejection PASSED                  [ 60%]
+tests/test_c4.py::test_reset PASSED                                      [ 70%]
+tests/test_c4.py::test_state_lock_serializes PASSED                      [ 80%]
+tests/test_c4.py::test_yang_accepts_intent PASSED                        [ 90%]
+tests/test_c4.py::test_yang_rejects_bad_intent PASSED                    [100%]
+
+======================= 10 passed, 1 deselected in 0.68s =======================
