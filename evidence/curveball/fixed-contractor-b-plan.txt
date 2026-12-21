@@ -1,0 +1,7 @@
+CHECK: validating /tmp/contractor-b.yaml against network.yang
+CHECK: ok
+STATE: version 4, acl {'backend': 'static', 'port': 8080}
+PLAN: no changes needed (idempotent)
+PLAN SAVED: /tmp/contractor-b-plan.json
+EXPECTED VERSION: 4
+APPROVAL REQUIRED: no changes applied

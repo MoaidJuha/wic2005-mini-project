@@ -29,6 +29,9 @@ RUN apt-get update && apt-get install -y \
     ethtool \
     curl \
     netcat-openbsd \
+    libyang2-tools \
+    python3-yaml \
+    python3-pytest \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace

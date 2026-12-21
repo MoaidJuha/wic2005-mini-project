@@ -21,22 +21,75 @@ import acl  # noqa: E402
 
 
 STATE_PATH = Path(os.environ.get("TERAS_STATE_PATH", "/var/run/teras-hub/state.json"))
+C4_STATE_PATH = Path(
+    os.environ.get(
+        "TERAS_C4_STATE_PATH",
+        "/tmp/teras-hub/state.json"
+    )
+)
 AUDIT_LOG_PATH = Path(
     os.environ.get("TERAS_REMEDIATION_AUDIT_LOG", "/var/log/teras-hub/remediation-audit.jsonl")
 )
 
 
-def load_state(path: Path = STATE_PATH) -> dict[str, Any] | None:
-    """Load the live lab state JSON if it exists and is valid."""
+def load_state(path: Path = STATE_PATH):
+
     if not path.exists():
         return None
+
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(data, dict) and data.get("ready"):
-            return data
-    except (OSError, json.JSONDecodeError):
+
+        data = json.loads(
+            path.read_text(encoding="utf-8")
+        )
+
+        if not isinstance(data, dict):
+            return None
+
+        if not data.get("ready"):
+            return None
+
+        use_shim = os.environ.get(
+            "TERAS_ENABLE_C4_API_SHIM",
+            "false"
+        ).lower() in ("1", "true", "yes")
+
+        # Read the approved policy from C4
+        # when the real API is enabled.
+        if not use_shim and C4_STATE_PATH.exists():
+
+            config = json.loads(
+                C4_STATE_PATH.read_text(
+                    encoding="utf-8"
+                )
+            )
+
+            approved_acl = config.get("acl", {})
+
+            if approved_acl:
+
+                data["backend"] = approved_acl[
+                    "backend"
+                ]
+
+                data["intended_port"] = approved_acl[
+                    "port"
+                ]
+
+                data["config_version"] = config.get(
+                    "version", 0
+                )
+
+        return data
+
+    except (
+        OSError,
+        json.JSONDecodeError,
+        KeyError,
+        TypeError
+    ):
+
         return None
-    return None
 
 
 def mnexec_run(pid: int, *args: str, timeout: float = 5.0) -> tuple[int, str, str]:

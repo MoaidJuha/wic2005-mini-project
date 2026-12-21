@@ -1,0 +1,30 @@
+{
+    "entries": [
+        {
+            "accepted": true,
+            "acl": {
+                "backend": "static",
+                "port": 8081
+            },
+            "acl_apply_ok": true,
+            "event": "apply",
+            "live_verified": true,
+            "repair": false,
+            "ts": "2026-12-20T23:21:01+00:00",
+            "version": 1
+        },
+        {
+            "accepted": true,
+            "acl": {
+                "backend": "static",
+                "port": 8080
+            },
+            "acl_apply_ok": true,
+            "event": "apply",
+            "live_verified": true,
+            "repair": false,
+            "ts": "2026-12-20T23:21:27+00:00",
+            "version": 2
+        }
+    ]
+}

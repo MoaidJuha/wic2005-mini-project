@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-21T00:11:52.702988+00:00",
+  "passed": true,
+  "remediation_mode": "api",
+  "api_security_checks": {
+    "unauthenticated_post": 401,
+    "forged_token_post": 401,
+    "reader_post": 403,
+    "reader_get": 200,
+    "prometheus_auth_failures_total": 3
+  },
+  "closed_loop_via_api": {
+    "recovery_time_sec": 25.652,
+    "remediation_success_count": 1,
+    "api_post_200_count": 1,
+    "cctv_blocked_after_fix": 1
+  },
+  "secret_hygiene": {
+    "audit_log_raw_token_leaks": 0,
+    "repo_secret_scan_exit_code": 0
+  }
+}

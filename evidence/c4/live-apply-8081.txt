@@ -1,0 +1,6 @@
+CHECK: validating /tmp/intent-8081.yaml against network.yang
+CHECK: ok
+STATE: version 0, acl {'backend': 'static', 'port': 8080}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8080}, "to": {"backend": "static", "port": 8081}}}
+APPLIED: version 1
+VERIFY: ok (version 1)

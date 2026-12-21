@@ -1,0 +1,56 @@
+==================================================
+CURVEBALL PIPELINE REGRESSION TEST
+==================================================
+
+TEST 1: Prepare both plans
+CHECK: validating /tmp/tmprmit2yja/contractor-a.yaml against network.yang
+CHECK: ok
+STATE: version 6, acl {'backend': 'static', 'port': 8080}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8080}, "to": {"backend": "static", "port": 8081}}}
+
+EXIT CODE: 0
+CHECK: validating /tmp/tmprmit2yja/contractor-b.yaml against network.yang
+CHECK: ok
+STATE: version 6, acl {'backend': 'static', 'port': 8080}
+PLAN: no changes needed (idempotent)
+
+EXIT CODE: 0
+PASS: Both contractors planned from the same state
+
+TEST 3: Apply Contractor A
+CHECK: validating /tmp/tmprmit2yja/contractor-a.yaml against network.yang
+CHECK: ok
+STATE: version 6, acl {'backend': 'static', 'port': 8080}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8080}, "to": {"backend": "static", "port": 8081}}}
+APPLIED: version 7
+VERIFY: ok (version 7)
+
+EXIT CODE: 0
+PASS: Contractor A applied successfully
+
+TEST 4: Reject Contractor B's stale approval
+CHECK: validating /tmp/tmprmit2yja/contractor-b.yaml against network.yang
+CHECK: ok
+STATE: version 7, acl {'backend': 'static', 'port': 8081}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8081}, "to": {"backend": "static", "port": 8080}}}
+APPLIED: version 8
+VERIFY: ok (version 8)
+
+EXIT CODE: 0
+{
+  "acl": {
+    "backend": "static",
+    "port": 8080
+  },
+  "live_compliant": true,
+  "updated_at": "2026-12-21T01:53:39+00:00",
+  "verification_reason": "Live ACL verified",
+  "version": 8
+}
+Traceback (most recent call last):
+  File "/workspace/tests/test_curveball_pipeline.py", line 290, in <module>
+    main()
+  File "/workspace/tests/test_curveball_pipeline.py", line 238, in main
+    assert result.returncode == 2, (
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: STALE APPROVAL ACCEPTED: the pipeline did not reject Contractor B

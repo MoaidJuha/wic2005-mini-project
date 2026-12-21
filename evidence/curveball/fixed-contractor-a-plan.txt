@@ -1,0 +1,7 @@
+CHECK: validating /tmp/contractor-a.yaml against network.yang
+CHECK: ok
+STATE: version 4, acl {'backend': 'static', 'port': 8080}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8080}, "to": {"backend": "static", "port": 8081}}}
+PLAN SAVED: /tmp/contractor-a-plan.json
+EXPECTED VERSION: 4
+APPROVAL REQUIRED: no changes applied

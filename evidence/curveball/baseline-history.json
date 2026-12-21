@@ -1,0 +1,45 @@
+{
+    "entries": [
+        {
+            "accepted": true,
+            "event": "apply",
+            "no_op": true,
+            "ts": "2026-12-21T01:09:01+00:00",
+            "version": 0
+        },
+        {
+            "accepted": true,
+            "acl": {
+                "backend": "static",
+                "port": 8081
+            },
+            "acl_apply_ok": true,
+            "event": "apply",
+            "live_verified": true,
+            "repair": false,
+            "ts": "2026-12-21T01:09:03+00:00",
+            "version": 1
+        },
+        {
+            "accepted": false,
+            "current_version": 1,
+            "event": "apply",
+            "got_version": 0,
+            "reason": "stale_version",
+            "ts": "2026-12-21T01:09:04+00:00"
+        },
+        {
+            "accepted": true,
+            "acl": {
+                "backend": "static",
+                "port": 8080
+            },
+            "acl_apply_ok": true,
+            "event": "apply",
+            "live_verified": true,
+            "repair": false,
+            "ts": "2026-12-21T01:09:07+00:00",
+            "version": 2
+        }
+    ]
+}

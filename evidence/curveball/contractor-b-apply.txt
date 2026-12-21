@@ -1,0 +1,6 @@
+CHECK: validating /tmp/contractor-b.yaml against network.yang
+CHECK: ok
+STATE: version 3, acl {'backend': 'static', 'port': 8081}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8081}, "to": {"backend": "static", "port": 8080}}}
+APPLIED: version 4
+VERIFY: ok (version 4)
