@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-21T02:32:05.331342+00:00",
+  "scenarios": {
+    "1_telemetry_and_visualization": {
+      "status": "PASS",
+      "grafana_health": {
+        "database": "ok",
+        "version": "11.3.1",
+        "commit": "64b556c137a1d9bcacd19ccb16c4cf138c78ca40"
+      },
+      "grafana_dashboard_title": "Teras Hub Network & Closed-Loop Operations",
+      "up_interfaces_count": 12,
+      "ospf_full_neighbors_total": 6,
+      "door_to_sensor_ipv4_ms": 0.198,
+      "door_to_sensor_ipv6_ms": 0.211,
+      "cctv_blocked": 1,
+      "acl_compliant": 1
+    },
+    "2_closed_loop_remediation": {
+      "status": "PASS",
+      "detection_time_sec": 8.178,
+      "full_recovery_time_sec": 28.397,
+      "remediation_success_count": 1,
+      "cctv_blocked_after_fix": 1
+    },
+    "3_cooldown_guardrail": {
+      "status": "PASS",
+      "skipped_cooldown_count": 1,
+      "acl_compliant_held_at_zero_during_cooldown": true,
+      "remediation_success_count_after_cooldown": 2
+    },
+    "4_circuit_breaker_guardrail": {
+      "status": "PASS",
+      "circuit_breaker_tripped": true,
+      "acl_compliant_remained_zero_while_open": true,
+      "remediation_success_count_capped_at": 2,
+      "restored_and_reset_cleanly": true
+    }
+  },
+  "passed": true
+}

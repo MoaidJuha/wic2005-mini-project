@@ -1,0 +1,94 @@
+==================================================
+CURVEBALL PIPELINE REGRESSION TEST
+==================================================
+
+TEST 1: Prepare both plans
+CHECK: validating /tmp/tmpxbjbefre/contractor-a.yaml against network.yang
+CHECK: ok
+STATE: version 8, acl {'backend': 'static', 'port': 8080}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8080}, "to": {"backend": "static", "port": 8081}}}
+PLAN SAVED: /tmp/tmpxbjbefre/plan-a.json
+EXPECTED VERSION: 8
+APPROVAL REQUIRED: no changes applied
+
+EXIT CODE: 0
+CHECK: validating /tmp/tmpxbjbefre/contractor-b.yaml against network.yang
+CHECK: ok
+STATE: version 8, acl {'backend': 'static', 'port': 8080}
+PLAN: no changes needed (idempotent)
+PLAN SAVED: /tmp/tmpxbjbefre/plan-b.json
+EXPECTED VERSION: 8
+APPROVAL REQUIRED: no changes applied
+
+EXIT CODE: 0
+PASS: Both contractors planned from the same state
+
+TEST 2: Missing approval
+CHECK: validating /tmp/tmpxbjbefre/contractor-a.yaml against network.yang
+CHECK: ok
+STATE: version 8, acl {'backend': 'static', 'port': 8080}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8080}, "to": {"backend": "static", "port": 8081}}}
+REJECTED: an approved plan is required. Use --save-plan followed by --apply-plan.
+
+EXIT CODE: 5
+PASS: Unapproved change rejected
+
+TEST 3: Apply Contractor A
+CHECK: validating /tmp/tmpxbjbefre/contractor-a.yaml against network.yang
+CHECK: ok
+STATE: version 8, acl {'backend': 'static', 'port': 8080}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8080}, "to": {"backend": "static", "port": 8081}}}
+APPROVAL VALIDATED
+APPLIED: version 9
+VERIFY: ok (version 9)
+
+EXIT CODE: 0
+PASS: Contractor A applied successfully
+
+TEST 4: Reject Contractor B's stale approval
+CHECK: validating /tmp/tmpxbjbefre/contractor-b.yaml against network.yang
+CHECK: ok
+STATE: version 9, acl {'backend': 'static', 'port': 8081}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8081}, "to": {"backend": "static", "port": 8080}}}
+CONFLICT: approved plan is stale
+APPROVED VERSION: 8
+CURRENT VERSION: 9
+REJECTED: create and approve a new plan
+
+EXIT CODE: 2
+{
+  "acl": {
+    "backend": "static",
+    "port": 8081
+  },
+  "live_compliant": true,
+  "updated_at": "2026-12-21T01:54:58+00:00",
+  "verification_reason": "Live ACL verified",
+  "version": 9
+}
+PASS: Stale approval rejected
+PASS: Contractor A's configuration preserved
+
+TEST 5: Fresh sequential approval
+CHECK: validating /tmp/tmpxbjbefre/contractor-b.yaml against network.yang
+CHECK: ok
+STATE: version 9, acl {'backend': 'static', 'port': 8081}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8081}, "to": {"backend": "static", "port": 8080}}}
+PLAN SAVED: /tmp/tmpxbjbefre/plan-b.json
+EXPECTED VERSION: 9
+APPROVAL REQUIRED: no changes applied
+
+EXIT CODE: 0
+CHECK: validating /tmp/tmpxbjbefre/contractor-b.yaml against network.yang
+CHECK: ok
+STATE: version 9, acl {'backend': 'static', 'port': 8081}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8081}, "to": {"backend": "static", "port": 8080}}}
+APPROVAL VALIDATED
+APPLIED: version 10
+VERIFY: ok (version 10)
+
+EXIT CODE: 0
+PASS: Fresh approval accepted
+PASS: Original configuration restored
+
+ALL CURVEBALL REGRESSION TESTS PASSED

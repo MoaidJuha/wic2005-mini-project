@@ -1,0 +1,86 @@
+==================================================
+TERAS HUB LIVE CURVEBALL TEST
+==================================================
+
+Starting network state:
+{
+  "acl": {
+    "backend": "static",
+    "port": 8080
+  },
+  "live_compliant": true,
+  "updated_at": "2026-12-21T01:08:06+00:00",
+  "verification_reason": "Live ACL verified",
+  "version": 0
+}
+
+Contractor A requests port 8081
+Contractor B requests port 8080
+
+Contractor A result:
+{
+  "status": 200,
+  "body": {
+    "acl": {
+      "backend": "static",
+      "port": 8081
+    },
+    "acl_apply_ok": true,
+    "live_verified": true,
+    "no_op": false,
+    "version": 1
+  }
+}
+
+Contractor B result:
+{
+  "status": 200,
+  "body": {
+    "acl": {
+      "backend": "static",
+      "port": 8080
+    },
+    "acl_apply_ok": true,
+    "live_verified": true,
+    "no_op": true,
+    "version": 0
+  }
+}
+
+Final network state:
+{
+  "acl": {
+    "backend": "static",
+    "port": 8081
+  },
+  "live_compliant": true,
+  "updated_at": "2026-12-21T01:09:03+00:00",
+  "verification_reason": "Live ACL verified",
+  "version": 1
+}
+
+PASS: Contractor B completed a valid no-op
+PASS: No configuration change silently lost
+PASS: Live network matches the approved policy
+
+PASS: Reusing an outdated approval is rejected
+
+Sequential application result:
+{
+  "status": 200,
+  "body": {
+    "acl": {
+      "backend": "static",
+      "port": 8080
+    },
+    "acl_apply_ok": true,
+    "live_verified": true,
+    "no_op": false,
+    "version": 2
+  }
+}
+
+PASS: Fresh sequential approval accepted
+PASS: Original ACL policy restored
+
+ALL LIVE CURVEBALL CHECKS PASSED

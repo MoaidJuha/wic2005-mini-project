@@ -1,0 +1,8 @@
+CHECK: validating /tmp/contractor-b.yaml against network.yang
+CHECK: ok
+STATE: version 5, acl {'backend': 'static', 'port': 8081}
+PLAN: {"acl": {"from": {"backend": "static", "port": 8081}, "to": {"backend": "static", "port": 8080}}}
+CONFLICT: approved plan is stale
+APPROVED VERSION: 4
+CURRENT VERSION: 5
+REJECTED: create and approve a new plan

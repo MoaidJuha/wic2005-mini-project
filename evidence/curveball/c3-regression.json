@@ -1,0 +1,578 @@
+{
+  "time": "2026-12-21T02:29:35.945761+00:00",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "c2_revision": "unspecified",
+  "nftables": "nftables v1.0.9 (Old Doc Yak #3)",
+  "ovs": "ovs-vsctl (Open vSwitch) 3.3.9",
+  "samples_per_round": 12,
+  "round_order": [
+    "static",
+    "openflow",
+    "openflow",
+    "static"
+  ],
+  "runs": [
+    {
+      "mode": "static",
+      "policy_checks": [
+        {
+          "family": "IPv4",
+          "source": "door",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": true,
+          "curl_exit": 0
+        },
+        {
+          "family": "IPv4",
+          "source": "door",
+          "port": 8081,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv4",
+          "source": "cctv",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv4",
+          "source": "a1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv4",
+          "source": "b1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv6",
+          "source": "door",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": true,
+          "curl_exit": 0
+        },
+        {
+          "family": "IPv6",
+          "source": "door",
+          "port": 8081,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv6",
+          "source": "cctv",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv6",
+          "source": "a1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv6",
+          "source": "b1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        }
+      ],
+      "connect_ms": {
+        "IPv4": [
+          0.182,
+          0.167,
+          0.166,
+          0.191,
+          0.167,
+          0.125,
+          0.137,
+          0.126,
+          0.123,
+          0.141,
+          0.154,
+          0.149
+        ],
+        "IPv6": [
+          0.141,
+          0.116,
+          0.133,
+          0.132,
+          0.112,
+          0.11,
+          0.113,
+          0.15,
+          0.116,
+          0.137,
+          0.202,
+          0.23
+        ]
+      },
+      "update_and_probe_ms": [
+        53.494,
+        42.6,
+        40.484,
+        63.325,
+        46.656,
+        45.071,
+        46.12,
+        50.59,
+        57.433,
+        43.883,
+        48.61,
+        53.904
+      ],
+      "rules_and_counters": "table inet teras_c3 {\n\tchain to_sensor {\n\t\ticmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } counter packets 0 bytes 0 accept\n\t\tip saddr 10.61.20.12 ip daddr 10.61.20.13 tcp dport 8080 counter packets 7 bytes 451 accept\n\t\tip6 saddr fd00:1761:20::12 ip6 daddr fd00:1761:20::13 tcp dport 8080 counter packets 7 bytes 598 accept\n\t\tcounter packets 2 bytes 140 drop\n\t}\n\n\tchain from_sensor {\n\t\ticmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } counter packets 0 bytes 0 accept\n\t\tip saddr 10.61.20.13 ip daddr 10.61.20.12 tcp sport 8080 counter packets 6 bytes 535 accept\n\t\tip6 saddr fd00:1761:20::13 ip6 daddr fd00:1761:20::12 tcp sport 8080 counter packets 6 bytes 655 accept\n\t\tcounter packets 0 bytes 0 drop\n\t}\n\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tiifname \"sensor-eth0\" jump to_sensor\n\t}\n\n\tchain output {\n\t\ttype filter hook output priority filter; policy accept;\n\t\toifname \"sensor-eth0\" jump from_sensor\n\t}\n}\n"
+    },
+    {
+      "mode": "openflow",
+      "policy_checks": [
+        {
+          "family": "IPv4",
+          "source": "door",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": true,
+          "curl_exit": 0
+        },
+        {
+          "family": "IPv4",
+          "source": "door",
+          "port": 8081,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv4",
+          "source": "cctv",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv4",
+          "source": "a1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv4",
+          "source": "b1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv6",
+          "source": "door",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": true,
+          "curl_exit": 0
+        },
+        {
+          "family": "IPv6",
+          "source": "door",
+          "port": 8081,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv6",
+          "source": "cctv",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv6",
+          "source": "a1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv6",
+          "source": "b1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        }
+      ],
+      "connect_ms": {
+        "IPv4": [
+          0.335,
+          0.229,
+          0.313,
+          0.246,
+          0.265,
+          0.315,
+          0.285,
+          0.265,
+          0.248,
+          0.22,
+          0.302,
+          0.239
+        ],
+        "IPv6": [
+          0.396,
+          0.294,
+          0.259,
+          0.36,
+          0.344,
+          0.249,
+          0.39,
+          0.373,
+          0.6,
+          0.506,
+          0.394,
+          0.414
+        ]
+      },
+      "update_and_probe_ms": [
+        45.126,
+        40.25,
+        43.044,
+        42.047,
+        41.091,
+        44.305,
+        44.359,
+        42.904,
+        42.511,
+        44.247,
+        41.878,
+        42.085
+      ],
+      "rules_and_counters": "OFPST_FLOW reply (OF1.4) (xid=0x2):\n cookie=0x0, duration=8.098s, table=0, n_packets=1, n_bytes=42, priority=200,arp,in_port=1 actions=output:2\n cookie=0x0, duration=8.098s, table=0, n_packets=1, n_bytes=42, priority=200,arp,in_port=2 actions=output:1\n cookie=0x0, duration=8.098s, table=0, n_packets=0, n_bytes=0, priority=200,icmp6,in_port=1,icmp_type=135 actions=output:2\n cookie=0x0, duration=8.098s, table=0, n_packets=1, n_bytes=86, priority=200,icmp6,in_port=1,icmp_type=136 actions=output:2\n cookie=0x0, duration=8.099s, table=0, n_packets=1, n_bytes=86, priority=200,icmp6,in_port=2,icmp_type=135 actions=output:1\n cookie=0x0, duration=8.099s, table=0, n_packets=0, n_bytes=0, priority=200,icmp6,in_port=2,icmp_type=136 actions=output:1\n cookie=0x0, duration=0.539s, table=0, n_packets=5, n_bytes=417, priority=200,tcp,in_port=1,nw_src=10.61.20.12,nw_dst=10.61.20.13,tp_dst=8080 actions=output:2\n cookie=0x0, duration=0.539s, table=0, n_packets=5, n_bytes=524, priority=200,tcp6,in_port=1,ipv6_src=fd00:1761:20::12,ipv6_dst=fd00:1761:20::13,tp_dst=8080 actions=output:2\n cookie=0x0, duration=0.539s, table=0, n_packets=5, n_bytes=553, priority=200,tcp,in_port=2,nw_src=10.61.20.13,nw_dst=10.61.20.12,tp_src=8080 actions=output:1\n cookie=0x0, duration=0.539s, table=0, n_packets=5, n_bytes=653, priority=200,tcp6,in_port=2,ipv6_src=fd00:1761:20::13,ipv6_dst=fd00:1761:20::12,tp_src=8080 actions=output:1\n cookie=0x0, duration=8.099s, table=0, n_packets=113, n_bytes=11833, priority=0 actions=drop\n"
+    },
+    {
+      "mode": "openflow",
+      "policy_checks": [
+        {
+          "family": "IPv4",
+          "source": "door",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": true,
+          "curl_exit": 0
+        },
+        {
+          "family": "IPv4",
+          "source": "door",
+          "port": 8081,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv4",
+          "source": "cctv",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv4",
+          "source": "a1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv4",
+          "source": "b1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv6",
+          "source": "door",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": true,
+          "curl_exit": 0
+        },
+        {
+          "family": "IPv6",
+          "source": "door",
+          "port": 8081,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv6",
+          "source": "cctv",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv6",
+          "source": "a1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv6",
+          "source": "b1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        }
+      ],
+      "connect_ms": {
+        "IPv4": [
+          0.326,
+          0.311,
+          0.234,
+          0.24,
+          0.297,
+          0.243,
+          0.229,
+          0.295,
+          0.282,
+          0.289,
+          0.313,
+          0.284
+        ],
+        "IPv6": [
+          0.295,
+          0.263,
+          0.26,
+          0.24,
+          0.242,
+          0.364,
+          0.271,
+          0.464,
+          0.34,
+          0.239,
+          0.236,
+          0.244
+        ]
+      },
+      "update_and_probe_ms": [
+        35.546,
+        38.279,
+        39.785,
+        39.831,
+        41.817,
+        38.618,
+        37.661,
+        39.688,
+        39.871,
+        41.288,
+        38.771,
+        38.254
+      ],
+      "rules_and_counters": "OFPST_FLOW reply (OF1.4) (xid=0x2):\n cookie=0x0, duration=8.022s, table=0, n_packets=1, n_bytes=42, priority=200,arp,in_port=1 actions=output:2\n cookie=0x0, duration=8.022s, table=0, n_packets=1, n_bytes=42, priority=200,arp,in_port=2 actions=output:1\n cookie=0x0, duration=8.022s, table=0, n_packets=0, n_bytes=0, priority=200,icmp6,in_port=1,icmp_type=135 actions=output:2\n cookie=0x0, duration=8.022s, table=0, n_packets=1, n_bytes=86, priority=200,icmp6,in_port=1,icmp_type=136 actions=output:2\n cookie=0x0, duration=8.022s, table=0, n_packets=1, n_bytes=86, priority=200,icmp6,in_port=2,icmp_type=135 actions=output:1\n cookie=0x0, duration=8.022s, table=0, n_packets=0, n_bytes=0, priority=200,icmp6,in_port=2,icmp_type=136 actions=output:1\n cookie=0x0, duration=0.538s, table=0, n_packets=5, n_bytes=417, priority=200,tcp,in_port=1,nw_src=10.61.20.12,nw_dst=10.61.20.13,tp_dst=8080 actions=output:2\n cookie=0x0, duration=0.538s, table=0, n_packets=5, n_bytes=524, priority=200,tcp6,in_port=1,ipv6_src=fd00:1761:20::12,ipv6_dst=fd00:1761:20::13,tp_dst=8080 actions=output:2\n cookie=0x0, duration=0.538s, table=0, n_packets=5, n_bytes=553, priority=200,tcp,in_port=2,nw_src=10.61.20.13,nw_dst=10.61.20.12,tp_src=8080 actions=output:1\n cookie=0x0, duration=0.538s, table=0, n_packets=5, n_bytes=653, priority=200,tcp6,in_port=2,ipv6_src=fd00:1761:20::13,ipv6_dst=fd00:1761:20::12,tp_src=8080 actions=output:1\n cookie=0x0, duration=8.022s, table=0, n_packets=59, n_bytes=5692, priority=0 actions=drop\n"
+    },
+    {
+      "mode": "static",
+      "policy_checks": [
+        {
+          "family": "IPv4",
+          "source": "door",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": true,
+          "curl_exit": 0
+        },
+        {
+          "family": "IPv4",
+          "source": "door",
+          "port": 8081,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv4",
+          "source": "cctv",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv4",
+          "source": "a1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv4",
+          "source": "b1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv6",
+          "source": "door",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": true,
+          "curl_exit": 0
+        },
+        {
+          "family": "IPv6",
+          "source": "door",
+          "port": 8081,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv6",
+          "source": "cctv",
+          "port": 8080,
+          "boundary": "ACL",
+          "allowed": false,
+          "curl_exit": 28
+        },
+        {
+          "family": "IPv6",
+          "source": "a1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        },
+        {
+          "family": "IPv6",
+          "source": "b1",
+          "port": 8080,
+          "boundary": "VXLAN",
+          "allowed": false,
+          "curl_exit": 7
+        }
+      ],
+      "connect_ms": {
+        "IPv4": [
+          0.202,
+          0.12,
+          0.127,
+          0.145,
+          0.149,
+          0.116,
+          0.166,
+          0.155,
+          0.161,
+          0.147,
+          0.137,
+          0.14
+        ],
+        "IPv6": [
+          0.209,
+          0.138,
+          0.127,
+          0.122,
+          0.128,
+          0.148,
+          0.116,
+          0.119,
+          0.117,
+          0.183,
+          0.148,
+          0.117
+        ]
+      },
+      "update_and_probe_ms": [
+        47.592,
+        51.463,
+        38.209,
+        53.797,
+        46.689,
+        47.247,
+        41.959,
+        42.48,
+        50.006,
+        53.947,
+        48.203,
+        53.595
+      ],
+      "rules_and_counters": "table inet teras_c3 {\n\tchain to_sensor {\n\t\ticmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } counter packets 0 bytes 0 accept\n\t\tip saddr 10.61.20.12 ip daddr 10.61.20.13 tcp dport 8080 counter packets 7 bytes 451 accept\n\t\tip6 saddr fd00:1761:20::12 ip6 daddr fd00:1761:20::13 tcp dport 8080 counter packets 7 bytes 598 accept\n\t\tcounter packets 2 bytes 140 drop\n\t}\n\n\tchain from_sensor {\n\t\ticmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } counter packets 0 bytes 0 accept\n\t\tip saddr 10.61.20.13 ip daddr 10.61.20.12 tcp sport 8080 counter packets 6 bytes 535 accept\n\t\tip6 saddr fd00:1761:20::13 ip6 daddr fd00:1761:20::12 tcp sport 8080 counter packets 6 bytes 655 accept\n\t\tcounter packets 0 bytes 0 drop\n\t}\n\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tiifname \"sensor-eth0\" jump to_sensor\n\t}\n\n\tchain output {\n\t\ttype filter hook output priority filter; policy accept;\n\t\toifname \"sensor-eth0\" jump from_sensor\n\t}\n}\n"
+    }
+  ],
+  "dual_stack_http_listeners_verified_before_acl": [
+    8080,
+    8081
+  ],
+  "summary": {
+    "static": {
+      "policy_checks": 20,
+      "IPv4_ms": {
+        "n": 24,
+        "median": 0.148,
+        "p95": 0.191
+      },
+      "IPv6_ms": {
+        "n": 24,
+        "median": 0.13,
+        "p95": 0.209
+      },
+      "update_ms": {
+        "n": 24,
+        "median": 47.8975,
+        "p95": 57.433
+      }
+    },
+    "openflow": {
+      "policy_checks": 20,
+      "IPv4_ms": {
+        "n": 24,
+        "median": 0.283,
+        "p95": 0.326
+      },
+      "IPv6_ms": {
+        "n": 24,
+        "median": 0.3175,
+        "p95": 0.506
+      },
+      "update_ms": {
+        "n": 24,
+        "median": 41.189499999999995,
+        "p95": 44.359
+      }
+    }
+  }
+}
