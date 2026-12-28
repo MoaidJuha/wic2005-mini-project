@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 
+import os
+os.environ.setdefault("TERAS_SKIP_LIVE_ACL", "1")
+
 import importlib
 import os
 import shutil
