@@ -66,7 +66,45 @@ configuration drift and support idempotent execution.
 
 ## Working Agreement
 
-To be completed by the group.
+- **Communication:** WhatsApp group chat for day-to-day coordination; ad-hoc Discord calls when we need to debug together.
+- **Meetings:** No fixed schedule — we agree a time in the group chat when a joint session is needed.
+- **Disagreements:** Majority vote. If tied, the group leader (Ikmal) decides; the dissenting view is recorded in the relevant ADR.
+- **Git:** One shared repo, each member owns their own areas (C1+C4, C2, C3, C5+C6). Everyone commits in small steps with clear messages. No one pushes all at once at the end.
+
+## AI use
+
+Level 3 (Open). AI tools were used, declared per the brief:
+
+- **Claude (Anthropic)** helped scaffold the C4 API and pipeline, draft tests, and write documentation. All code was reviewed, tested against our own network, and every member can explain their own section.
+- Other members used AI for research and drafting in their own sections; each owns and defends their part.
+
+All measurements, logs and evidence files come from our own runs. No results were fabricated.
+
+## Rebuild instructions
+
+One command rebuilds the whole network from scratch on a fresh Docker host:
+
+~~~bash
+cd ~/wic2005-mini-project
+cp .env.example .env            # then edit .env with your own random tokens
+docker compose up --build -d
+~~~
+
+Then run the test suites:
+
+~~~bash
+pytest tests/ -v
+~~~
+
+### Environment setup
+
+Copy `.env.example` to `.env` and fill in:
+
+- `TERAS_API_READER_TOKEN`, `TERAS_API_OPERATOR_TOKEN`, `TERAS_API_REMEDIATOR_TOKEN` — random strings ≥16 chars (e.g. `openssl rand -hex 16`).
+- `GRAFANA_ADMIN_PASSWORD` — a local-only password.
+- The rest of the defaults are fine for the lab.
+
+Never commit `.env` — it is in `.gitignore`.
 
 ## C1–C6 System Integration
 
