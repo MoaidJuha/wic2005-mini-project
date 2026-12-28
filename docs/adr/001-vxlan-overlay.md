@@ -1,130 +1,81 @@
-# ADR 001: VXLAN for Tenant Isolation
+# ADR 001: Underlay Routing and Tenant Virtualization
 
-Status: Proposed
+**Status:** Accepted  
+**Owner:** Muhammad Ikmal Haikal (22001761)  
+**Component:** C2 — Underlay and Tenant Networks
 
-## Decision Context
+## 1. Context
 
-Teras Hub requires three isolated tenant networks.
-The Startup and Research tenants use overlapping IPv4
-addresses. Building systems must not be accessible
-to either tenant.
+Teras Hub requires a shared network infrastructure supporting three tenants: Software Startup, University Research and Building Systems. Startup and Research use overlapping IPv4 and IPv6 addresses but must remain isolated. The network must also maintain connectivity during link failures and provide a reliable foundation for access control, configuration automation and monitoring.
 
-## Options Considered
+## 2. Options Considered
 
-1. VLANs (IEEE 802.1Q): Layer 2 segmentation using
-   12-bit VLAN identifiers.
+### Option 1: Static Routing and VLAN
 
-2. VXLAN: Layer 2 overlays over an IP underlay using
-   24-bit VXLAN network identifiers.
+This approach uses manually configured routes and VLANs to separate tenant networks.
 
-## Proposed Decision
+**Advantages**
+- Simple configuration for small networks.
+- Lower implementation complexity.
 
-Use VXLAN with the following tenant assignments:
+**Disadvantages**
+- Additional routing configuration is required to support automatic failover.
+- Extending tenant Layer 2 networks across a routed infrastructure requires additional mechanisms.
+- Less flexible when expanding the network topology.
 
-- Startup: VNI 100
-- Research: VNI 200
-- Building: VNI 300
+### Option 2: OSPF and VXLAN
 
-## Evidence and Validation
+This approach uses dynamic OSPF routing for the underlay and VXLAN overlays for tenant isolation.
 
-The architecture was evaluated through automated connectivity, endpoint identity, packet leakage, routing failover, and tenant isolation tests.
+**Advantages**
+- Automatic route convergence during link failures.
+- Supports isolated tenant networks across routed infrastructure.
+- Allows overlapping IPv4 and IPv6 addresses in separate VNIs.
+- Provides greater flexibility for network expansion.
 
-### Initial Automated C2 Test Results
+**Disadvantages**
+- Higher configuration and troubleshooting complexity.
+- VXLAN encapsulation introduces additional packet overhead.
+- Requires routing and overlay connectivity to be established before communication.
 
-| Measurement | Observed Result |
-|-------------|----------------|
-| Total Automated Tests | 25 |
-| Passed | 21 |
-| Failed | 4 |
-| Initial Pass Rate | 84% |
+## 3. Decision
 
-The four failures occurred during the initial cross-hypervisor connectivity tests. Subsequent connectivity, endpoint identity, and failover tests completed successfully.
+Option 2 was selected. The underlay consists of three virtual routers configured in a triangular topology using OSPF Area 0. The primary connection has a routing cost of 10, while each backup connection has a cost of 20.
 
-These results indicated that OSPF route convergence and VXLAN tunnel establishment were not fully completed when the initial test sequence began.
+Three VXLAN networks are configured as follows:
 
-To improve reliability, readiness verification procedures were introduced to confirm:
+| Tenant | VNI | IPv4 subnet | IPv6 subnet |
+|---|---:|---|---|
+| Startup | 100 | 10.61.10.0/24 | fd00:1761:10::/64 |
+| Research | 200 | 10.61.10.0/24 | fd00:1761:10::/64 |
+| Building Systems | 300 | 10.61.20.0/24 | fd00:1761:20::/64 |
 
-- Loopback reachability between VTEPs
-- Primary route selection
-- Tenant-to-tenant connectivity
+Separate Linux bridges and VXLAN identifiers isolate tenant traffic, while the redundant OSPF underlay supports automatic routing recovery.
 
-before any automated validation tests were executed.
+## 4. Evidence
 
-The final post-fix results should be obtained from the latest automated test log.
+The selected design was evaluated through automated network testing.
 
----
+| Test | Passed | Failed |
+|---|---:|---:|
+| Network topology regression | 25 | 0 |
+| IPv6 connectivity and isolation | 9 | 0 |
+| **Total** | **34** | **0** |
 
-## Endpoint Identity Verification
+The results confirmed same-tenant connectivity, overlapping address identification, cross-tenant isolation, backup route convergence and primary route recovery.
 
-Tenant A and Tenant B successfully resolved the same destination IPv4 address (`10.61.10.12`) to different MAC addresses.
+Supporting evidence:
 
-| Tenant | Destination IP | Observed MAC Address |
-|---------|---------------|---------------------|
-| A | `10.61.10.12` | `02:00:00:01:00:12` |
-| B | `10.61.10.12` | `02:00:00:02:00:12` |
+- `evidence/curveball/c2-regression.txt`
+- `evidence/c2/ipv6-test.txt`
+- `evidence/c2/failover-results.csv`
 
-This confirms that overlapping IPv4 address spaces can coexist within separate tenant forwarding domains.
+## 5. Consequences and Limitations
 
-Additional packet captures performed on Tenant B's destination host detected no matching Tenant A ICMP traffic during testing, demonstrating effective tenant isolation.
+The selected design provides a resilient dual-stack network that supports overlapping tenant addresses while maintaining isolation. However, it introduces additional routing and encapsulation complexity.
 
----
+The implementation was evaluated in a virtual Mininet environment. Static routing and VLANs were considered conceptually rather than experimentally benchmarked.
 
-## Underlay Failover Validation
+## 6. Future Improvements
 
-During normal operation, the preferred route to the remote VTEP used the direct primary path.
-
-### Primary Path
-
-| Parameter | Value |
-|------------|---------|
-| Next Hop | `10.61.1.2` |
-| Interface | `hv1-eth0` |
-
-After disabling the primary connection, OSPF selected the backup path.
-
-### Backup Path
-
-| Parameter | Value |
-|------------|---------|
-| Next Hop | `10.61.1.6` |
-| Interface | `hv1-eth1` |
-
-Tenant communication remained operational after routing convergence.
-
-When the primary connection was restored, traffic automatically reverted to the preferred direct route according to the configured OSPF costs.
-
----
-
-## Failover Performance Results
-
-Repeated failover trials were performed to evaluate OSPF convergence and VXLAN overlay recovery during primary link failures.
-
-| Metric | Result |
-|---------|---------|
-| Total Trials | 5 |
-| Successful Trials | 5 |
-| Average Routing Convergence | 0.3121 s |
-| Average Overlay Recovery | 1.0540 s |
-| Minimum Overlay Recovery | 0.3190 s |
-| Maximum Overlay Recovery | 3.9928 s |
-
-All failover trials completed successfully, resulting in a 100% success rate. The average OSPF routing convergence time was approximately 0.31 seconds, while the average overlay recovery time was 1.05 seconds.
-
-Although recovery times varied across trials, tenant connectivity was restored in every case. The maximum observed recovery time of 3.99 seconds indicates the worst-case convergence scenario during testing, while the minimum recovery time of 0.32 seconds demonstrates the best observed failover performance.
-
----
-
-
-The final measured values should be obtained from:
-
-evidence/c2/failover-results.csv
-
-## Trade-offs
-
-VXLAN introduces encapsulation overhead and additional
-configuration complexity. MTU settings must account
-for encapsulation.
-
-VLANs may be preferable if the network remains within
-a simple Layer 2 infrastructure and does not require
-overlays across a routed underlay.
+The topology could be generated dynamically from validated YAML intent instead of relying on predefined Python configurations. This would improve scalability, maintainability and integration between C1, C2 and C4. Further testing on physical network infrastructure would also help evaluate real-world performance.
