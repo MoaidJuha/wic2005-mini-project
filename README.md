@@ -200,5 +200,5 @@ Before-and-after test results, API history and integration
 regression results are available in evidence/curveball/.
 
 The design decision and alternative solutions are documented
-in docs/adr-curveball-approved-plans.md.
+in docs/adr/adr-curveball-approved-plans.md.
 
