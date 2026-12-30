@@ -76,6 +76,7 @@ configuration drift and support idempotent execution.
 Level 3 (Open). AI tools were used, declared per the brief:
 
 - **Claude (Anthropic)** helped scaffold the C4 API and pipeline, draft tests, and write documentation. All code was reviewed, tested against our own network, and every member can explain their own section.
+- **OpenAI ChatGPT** assisted with network design, Docker setup, Python development, OSPF and VXLAN configuration, troubleshooting, automated tests and documentation.
 - Other members used AI for research and drafting in their own sections; each owns and defends their part.
 
 All measurements, logs and evidence files come from our own runs. No results were fabricated.
